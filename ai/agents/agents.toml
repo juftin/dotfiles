@@ -21,6 +21,11 @@ source = "github/gh-stack"
 path = "skills/gh-stack"
 
 [[skills]]
+name = "grilling"
+source = "mattpocock/skills"
+path = "skills/productivity/grilling"
+
+[[skills]]
 name = "impeccable"
 source = "pbakaus/impeccable"
 path = ".agents/skills/impeccable"
@@ -99,6 +104,11 @@ path = "skills/taskfiles"
 name = "tdd"
 source = "mattpocock/skills"
 path = "skills/engineering/tdd"
+
+[[skills]]
+name = "unslop"
+source = "cursor/plugins"
+path = "pstack/skills/unslop"
 
 [[skills]]
 name = "verification-before-completion"

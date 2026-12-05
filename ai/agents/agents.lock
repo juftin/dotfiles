@@ -19,6 +19,12 @@ resolved_url = "https://github.com/github/gh-stack"
 resolved_path = "skills/gh-stack"
 resolved_commit = "80b6d6e910cc1b7eaa26b961d7721ade21084fed"
 
+[skills.grilling]
+source = "mattpocock/skills"
+resolved_url = "https://github.com/mattpocock/skills"
+resolved_path = "skills/productivity/grilling"
+resolved_commit = "72188b29f453b07d5759c56e303e1542cb1cea92"
+
 [skills.impeccable]
 source = "pbakaus/impeccable"
 resolved_url = "https://github.com/pbakaus/impeccable"
@@ -114,6 +120,12 @@ source = "mattpocock/skills"
 resolved_url = "https://github.com/mattpocock/skills"
 resolved_path = "skills/engineering/tdd"
 resolved_commit = "72188b29f453b07d5759c56e303e1542cb1cea92"
+
+[skills.unslop]
+source = "cursor/plugins"
+resolved_url = "https://github.com/cursor/plugins"
+resolved_path = "pstack/skills/unslop"
+resolved_commit = "a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e"
 
 [skills.verification-before-completion]
 source = "obra/superpowers"
