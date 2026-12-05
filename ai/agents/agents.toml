@@ -5,31 +5,7 @@ agents = ["claude", "codex", "antigravity"]
 # Skills
 ####################################################
 
-[[skills]]
-name = "code-review"
-source = "mattpocock/skills"
-path = "skills/engineering/code-review"
-
-[[skills]]
-name = "find-skills"
-source = "vercel-labs/skills"
-path = "skills/find-skills"
-
-[[skills]]
-name = "gh-stack"
-source = "github/gh-stack"
-path = "skills/gh-stack"
-
-[[skills]]
-name = "grilling"
-source = "mattpocock/skills"
-path = "skills/productivity/grilling"
-
-[[skills]]
-name = "impeccable"
-source = "pbakaus/impeccable"
-path = ".agents/skills/impeccable"
-
+# juftin/skills
 [[skills]]
 name = "pr-gitmoji"
 source = "juftin/skills"
@@ -46,39 +22,15 @@ source = "juftin/skills"
 path = "skills/spec-driven-development"
 
 [[skills]]
-name = "speckit-analyze"
-source = "juftin/spec-kit"
-path = "skills/speckit-analyze"
+name = "taskfiles"
+source = "juftin/skills"
+path = "skills/taskfiles"
 
-[[skills]]
-name = "speckit-checklist"
-source = "juftin/spec-kit"
-path = "skills/speckit-checklist"
-
-[[skills]]
-name = "speckit-clarify"
-source = "juftin/spec-kit"
-path = "skills/speckit-clarify"
-
+# juftin/spec-kit (execution order)
 [[skills]]
 name = "speckit-constitution"
 source = "juftin/spec-kit"
 path = "skills/speckit-constitution"
-
-[[skills]]
-name = "speckit-converge"
-source = "juftin/spec-kit"
-path = "skills/speckit-converge"
-
-[[skills]]
-name = "speckit-implement"
-source = "juftin/spec-kit"
-path = "skills/speckit-implement"
-
-[[skills]]
-name = "speckit-plan"
-source = "juftin/spec-kit"
-path = "skills/speckit-plan"
 
 [[skills]]
 name = "speckit-specify"
@@ -86,34 +38,90 @@ source = "juftin/spec-kit"
 path = "skills/speckit-specify"
 
 [[skills]]
+name = "speckit-clarify"
+source = "juftin/spec-kit"
+path = "skills/speckit-clarify"
+
+[[skills]]
+name = "speckit-plan"
+source = "juftin/spec-kit"
+path = "skills/speckit-plan"
+
+[[skills]]
+name = "speckit-checklist"
+source = "juftin/spec-kit"
+path = "skills/speckit-checklist"
+
+[[skills]]
 name = "speckit-tasks"
 source = "juftin/spec-kit"
 path = "skills/speckit-tasks"
 
 [[skills]]
-name = "systematic-debugging"
-source = "obra/superpowers"
-path = "skills/systematic-debugging"
+name = "speckit-analyze"
+source = "juftin/spec-kit"
+path = "skills/speckit-analyze"
 
 [[skills]]
-name = "taskfiles"
-source = "juftin/skills"
-path = "skills/taskfiles"
+name = "speckit-implement"
+source = "juftin/spec-kit"
+path = "skills/speckit-implement"
+
+[[skills]]
+name = "speckit-converge"
+source = "juftin/spec-kit"
+path = "skills/speckit-converge"
+
+# cursor/plugins
+[[skills]]
+name = "unslop"
+source = "cursor/plugins"
+path = "pstack/skills/unslop"
+
+# github/gh-stack
+[[skills]]
+name = "gh-stack"
+source = "github/gh-stack"
+path = "skills/gh-stack"
+
+# mattpocock/skills
+[[skills]]
+name = "code-review"
+source = "mattpocock/skills"
+path = "skills/engineering/code-review"
+
+[[skills]]
+name = "grilling"
+source = "mattpocock/skills"
+path = "skills/productivity/grilling"
 
 [[skills]]
 name = "tdd"
 source = "mattpocock/skills"
 path = "skills/engineering/tdd"
 
+# obra/superpowers
 [[skills]]
-name = "unslop"
-source = "cursor/plugins"
-path = "pstack/skills/unslop"
+name = "systematic-debugging"
+source = "obra/superpowers"
+path = "skills/systematic-debugging"
 
 [[skills]]
 name = "verification-before-completion"
 source = "obra/superpowers"
 path = "skills/verification-before-completion"
+
+# pbakaus/impeccable
+[[skills]]
+name = "impeccable"
+source = "pbakaus/impeccable"
+path = ".agents/skills/impeccable"
+
+# vercel-labs/skills
+[[skills]]
+name = "find-skills"
+source = "vercel-labs/skills"
+path = "skills/find-skills"
 
 ####################################################
 # MCP Servers
