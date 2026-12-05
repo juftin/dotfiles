@@ -5,7 +5,7 @@ version = 1
 source = "mattpocock/skills"
 resolved_url = "https://github.com/mattpocock/skills"
 resolved_path = "skills/engineering/code-review"
-resolved_commit = "72188b29f453b07d5759c56e303e1542cb1cea92"
+resolved_commit = "4536c43243015826ff5a107fa6379f3f2419ae6c"
 
 [skills.find-skills]
 source = "vercel-labs/skills"
@@ -23,7 +23,7 @@ resolved_commit = "80b6d6e910cc1b7eaa26b961d7721ade21084fed"
 source = "mattpocock/skills"
 resolved_url = "https://github.com/mattpocock/skills"
 resolved_path = "skills/productivity/grilling"
-resolved_commit = "72188b29f453b07d5759c56e303e1542cb1cea92"
+resolved_commit = "4536c43243015826ff5a107fa6379f3f2419ae6c"
 
 [skills.impeccable]
 source = "pbakaus/impeccable"
@@ -35,19 +35,19 @@ resolved_commit = "fd00b34ef636a3b69b82e500b18370664dc9274e"
 source = "juftin/skills"
 resolved_url = "https://github.com/juftin/skills"
 resolved_path = "skills/pr-gitmoji"
-resolved_commit = "f88579fa512ab49633d1a1a7a94edffeb2643912"
+resolved_commit = "b6fa3019a9ae4864b7d4a89c111aefc2fe1524d7"
 
 [skills.python-style]
 source = "juftin/skills"
 resolved_url = "https://github.com/juftin/skills"
 resolved_path = "skills/python-style"
-resolved_commit = "f88579fa512ab49633d1a1a7a94edffeb2643912"
+resolved_commit = "b6fa3019a9ae4864b7d4a89c111aefc2fe1524d7"
 
 [skills.spec-driven-development]
 source = "juftin/skills"
 resolved_url = "https://github.com/juftin/skills"
 resolved_path = "skills/spec-driven-development"
-resolved_commit = "f88579fa512ab49633d1a1a7a94edffeb2643912"
+resolved_commit = "b6fa3019a9ae4864b7d4a89c111aefc2fe1524d7"
 
 [skills.speckit-analyze]
 source = "juftin/spec-kit"
@@ -113,19 +113,19 @@ resolved_commit = "22f0b463e7a5e579904dd6211a520321035526f7"
 source = "juftin/skills"
 resolved_url = "https://github.com/juftin/skills"
 resolved_path = "skills/taskfiles"
-resolved_commit = "f88579fa512ab49633d1a1a7a94edffeb2643912"
+resolved_commit = "b6fa3019a9ae4864b7d4a89c111aefc2fe1524d7"
 
 [skills.tdd]
 source = "mattpocock/skills"
 resolved_url = "https://github.com/mattpocock/skills"
 resolved_path = "skills/engineering/tdd"
-resolved_commit = "72188b29f453b07d5759c56e303e1542cb1cea92"
+resolved_commit = "4536c43243015826ff5a107fa6379f3f2419ae6c"
 
 [skills.unslop]
 source = "cursor/plugins"
 resolved_url = "https://github.com/cursor/plugins"
 resolved_path = "pstack/skills/unslop"
-resolved_commit = "a0ddd1a6e4d568ff68fd6a7c3612192808f19c8e"
+resolved_commit = "a19705b938adff9da71d626b13e8c7901370f8ef"
 
 [skills.verification-before-completion]
 source = "obra/superpowers"
