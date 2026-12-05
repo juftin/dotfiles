@@ -5,7 +5,6 @@ agents = ["claude", "codex", "antigravity"]
 # Skills
 ####################################################
 
-# juftin/skills
 [[skills]]
 name = "pr-gitmoji"
 source = "juftin/skills"
@@ -26,7 +25,6 @@ name = "taskfiles"
 source = "juftin/skills"
 path = "skills/taskfiles"
 
-# juftin/spec-kit (execution order)
 [[skills]]
 name = "speckit-constitution"
 source = "juftin/spec-kit"
@@ -72,19 +70,16 @@ name = "speckit-converge"
 source = "juftin/spec-kit"
 path = "skills/speckit-converge"
 
-# cursor/plugins
 [[skills]]
 name = "unslop"
 source = "cursor/plugins"
 path = "pstack/skills/unslop"
 
-# github/gh-stack
 [[skills]]
 name = "gh-stack"
 source = "github/gh-stack"
 path = "skills/gh-stack"
 
-# mattpocock/skills
 [[skills]]
 name = "code-review"
 source = "mattpocock/skills"
@@ -100,7 +95,6 @@ name = "tdd"
 source = "mattpocock/skills"
 path = "skills/engineering/tdd"
 
-# obra/superpowers
 [[skills]]
 name = "systematic-debugging"
 source = "obra/superpowers"
@@ -111,13 +105,11 @@ name = "verification-before-completion"
 source = "obra/superpowers"
 path = "skills/verification-before-completion"
 
-# pbakaus/impeccable
 [[skills]]
 name = "impeccable"
 source = "pbakaus/impeccable"
 path = ".agents/skills/impeccable"
 
-# vercel-labs/skills
 [[skills]]
 name = "find-skills"
 source = "vercel-labs/skills"
