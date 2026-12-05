@@ -10,6 +10,11 @@ name = "*"
 source = "juftin/spec-kit"
 
 [[skills]]
+name = "code-review"
+source = "mattpocock/skills"
+path = "skills/engineering/code-review"
+
+[[skills]]
 name = "find-skills"
 source = "vercel-labs/skills"
 path = "skills/find-skills"
@@ -18,6 +23,11 @@ path = "skills/find-skills"
 name = "gh-stack"
 source = "github/gh-stack"
 path = "skills/gh-stack"
+
+[[skills]]
+name = "impeccable"
+source = "pbakaus/impeccable"
+path = ".agents/skills/impeccable"
 
 [[skills]]
 name = "pr-gitmoji"
@@ -35,9 +45,24 @@ source = "juftin/skills"
 path = "skills/spec-driven-development"
 
 [[skills]]
+name = "systematic-debugging"
+source = "obra/superpowers"
+path = "skills/systematic-debugging"
+
+[[skills]]
 name = "taskfiles"
 source = "juftin/skills"
 path = "skills/taskfiles"
+
+[[skills]]
+name = "tdd"
+source = "mattpocock/skills"
+path = "skills/engineering/tdd"
+
+[[skills]]
+name = "verification-before-completion"
+source = "obra/superpowers"
+path = "skills/verification-before-completion"
 
 ####################################################
 # MCP Servers
