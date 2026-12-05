@@ -71,6 +71,11 @@ source = "juftin/spec-kit"
 path = "skills/speckit-converge"
 
 [[skills]]
+name = "skill-creator"
+source = "anthropics/skills"
+path = "skills/skill-creator"
+
+[[skills]]
 name = "unslop"
 source = "cursor/plugins"
 path = "pstack/skills/unslop"
@@ -122,13 +127,3 @@ path = "skills/find-skills"
 [[mcp]]
 name = "context7"
 url = "https://mcp.context7.com/mcp"
-
-####################################################
-# Plugins
-####################################################
-
-[[plugins]]
-name = "skill-creator"
-source = "anthropics/claude-plugins-official"
-path = "plugins/skill-creator"
-targets = ["claude", "codex", "antigravity"]

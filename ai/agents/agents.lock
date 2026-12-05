@@ -43,6 +43,12 @@ resolved_url = "https://github.com/juftin/skills"
 resolved_path = "skills/python-style"
 resolved_commit = "b6fa3019a9ae4864b7d4a89c111aefc2fe1524d7"
 
+[skills.skill-creator]
+source = "anthropics/skills"
+resolved_url = "https://github.com/anthropics/skills"
+resolved_path = "skills/skill-creator"
+resolved_commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+
 [skills.spec-driven-development]
 source = "juftin/skills"
 resolved_url = "https://github.com/juftin/skills"
@@ -132,9 +138,3 @@ source = "obra/superpowers"
 resolved_url = "https://github.com/obra/superpowers"
 resolved_path = "skills/verification-before-completion"
 resolved_commit = "22f0b463e7a5e579904dd6211a520321035526f7"
-
-[plugins.skill-creator]
-source = "anthropics/claude-plugins-official"
-resolved_url = "https://github.com/anthropics/claude-plugins-official"
-resolved_path = "plugins/skill-creator"
-resolved_commit = "0222014ee4c005916dd3662a736fa3d0409b89ab"
