@@ -6,10 +6,6 @@ agents = ["claude", "codex", "antigravity"]
 ####################################################
 
 [[skills]]
-name = "*"
-source = "juftin/spec-kit"
-
-[[skills]]
 name = "code-review"
 source = "mattpocock/skills"
 path = "skills/engineering/code-review"
@@ -45,6 +41,51 @@ source = "juftin/skills"
 path = "skills/spec-driven-development"
 
 [[skills]]
+name = "speckit-analyze"
+source = "juftin/spec-kit"
+path = "skills/speckit-analyze"
+
+[[skills]]
+name = "speckit-checklist"
+source = "juftin/spec-kit"
+path = "skills/speckit-checklist"
+
+[[skills]]
+name = "speckit-clarify"
+source = "juftin/spec-kit"
+path = "skills/speckit-clarify"
+
+[[skills]]
+name = "speckit-constitution"
+source = "juftin/spec-kit"
+path = "skills/speckit-constitution"
+
+[[skills]]
+name = "speckit-converge"
+source = "juftin/spec-kit"
+path = "skills/speckit-converge"
+
+[[skills]]
+name = "speckit-implement"
+source = "juftin/spec-kit"
+path = "skills/speckit-implement"
+
+[[skills]]
+name = "speckit-plan"
+source = "juftin/spec-kit"
+path = "skills/speckit-plan"
+
+[[skills]]
+name = "speckit-specify"
+source = "juftin/spec-kit"
+path = "skills/speckit-specify"
+
+[[skills]]
+name = "speckit-tasks"
+source = "juftin/spec-kit"
+path = "skills/speckit-tasks"
+
+[[skills]]
 name = "systematic-debugging"
 source = "obra/superpowers"
 path = "skills/systematic-debugging"
@@ -75,12 +116,6 @@ url = "https://mcp.context7.com/mcp"
 ####################################################
 # Plugins
 ####################################################
-
-[[plugins]]
-name = "astral"
-source = "astral-sh/claude-code-plugins"
-path = "plugins/astral"
-targets = ["claude", "codex", "antigravity"]
 
 [[plugins]]
 name = "skill-creator"

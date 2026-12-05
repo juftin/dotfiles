@@ -43,12 +43,6 @@ resolved_url = "https://github.com/juftin/skills"
 resolved_path = "skills/spec-driven-development"
 resolved_commit = "f88579fa512ab49633d1a1a7a94edffeb2643912"
 
-[skills.speckit]
-source = "juftin/spec-kit"
-resolved_url = "https://github.com/juftin/spec-kit"
-resolved_path = "skills/speckit"
-resolved_commit = "896cc34c6026345185b6b6a93e1e990970427961"
-
 [skills.speckit-analyze]
 source = "juftin/spec-kit"
 resolved_url = "https://github.com/juftin/spec-kit"
@@ -103,12 +97,6 @@ resolved_url = "https://github.com/juftin/spec-kit"
 resolved_path = "skills/speckit-tasks"
 resolved_commit = "896cc34c6026345185b6b6a93e1e990970427961"
 
-[skills.speckit-taskstoissues]
-source = "juftin/spec-kit"
-resolved_url = "https://github.com/juftin/spec-kit"
-resolved_path = "skills/speckit-taskstoissues"
-resolved_commit = "896cc34c6026345185b6b6a93e1e990970427961"
-
 [skills.systematic-debugging]
 source = "obra/superpowers"
 resolved_url = "https://github.com/obra/superpowers"
@@ -132,12 +120,6 @@ source = "obra/superpowers"
 resolved_url = "https://github.com/obra/superpowers"
 resolved_path = "skills/verification-before-completion"
 resolved_commit = "22f0b463e7a5e579904dd6211a520321035526f7"
-
-[plugins.astral]
-source = "astral-sh/claude-code-plugins"
-resolved_url = "https://github.com/astral-sh/claude-code-plugins"
-resolved_path = "plugins/astral"
-resolved_commit = "5909ea5a409ca1c5cd089c5129fcd0c3467cf67f"
 
 [plugins.skill-creator]
 source = "anthropics/claude-plugins-official"
