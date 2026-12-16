@@ -1,4 +1,4 @@
-const clients = ["claude", "codex"];
+const clients = ["claude", "codex", "opencode"];
 
 /** Resolve the explicitly selected clients, including the Antigravity adapter. */
 export function targets(manifest, entry) {
@@ -80,15 +80,18 @@ export function pluginPlan(manifest, agent) {
                 throw new Error(`Invalid plugin name: ${plugin.name}`);
             }
             const native = plugin.installer === "native";
+            if (agent === "opencode" && native) {
+                throw new Error(`OpenCode plugins must be portable: ${plugin.name}`);
+            }
             const id =
-                agent === "antigravity"
+                agent === "antigravity" || agent === "opencode"
                     ? plugin.name
                     : native
                       ? plugin[agent]
                       : `${plugin.name}@${
                             agent === "claude" ? "dotagents" : "dotagents-local"
                         }`;
-            if (agent !== "antigravity" && !id?.includes("@"))
+            if (!["antigravity", "opencode"].includes(agent) && !id?.includes("@"))
                 throw new Error(`Missing ${agent} plugin ID for ${plugin.name}`);
             return { ...plugin, id, native };
         });

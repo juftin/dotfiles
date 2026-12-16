@@ -11,8 +11,8 @@ These extensions are consumed by this repo's installer;
 the generated runtime manifest contains only dotagents-supported fields.
 
 JavaScript sources, tests, npm manifests, and dependencies live in `tooling/`.
-The checked-in manifest enables Claude and Codex. Antigravity support remains
-available for other machines; see the opt-in instructions below.
+The checked-in manifest enables Claude, Codex, and OpenCode. Antigravity
+support remains available for other machines; see the opt-in instructions below.
 
 From the repository root:
 
@@ -33,24 +33,31 @@ treating that file as a frozen dependency lock.
 
 ## Source files
 
-| Source                                  | Installed location                          | Management                                             |
-| --------------------------------------- | ------------------------------------------- | ------------------------------------------------------ |
-| `global/AGENTS.md`                      | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md` | Shared instruction symlinks                            |
-| `agents/agents.toml`                    | `~/.agents/agents.toml`                     | Generated dotagents manifest                           |
-| `agents/agents.lock`                    | `~/.agents/agents.lock`                     | Lockfile symlink                                       |
-| `agents/private/`                       | `~/.agents/private/`                        | Optional, gitignored local skills                      |
-| `claude/settings.json`                  | `~/.claude/settings.json`                   | Merge preferences, retaining generated plugin settings |
-| `claude/statusline.sh`                  | `~/.claude/statusline.sh`                   | App-specific symlink                                   |
-| `codex/config.toml`                     | `~/.codex/config.toml`                      | Merge preferences, retaining local settings            |
-| `antigravity/config.json`               | `~/.gemini/config/config.json`              | Merge preferences, retaining local settings            |
-| `agents/agents.toml` MCP entries        | `~/.gemini/config/mcp_config.json`          | Generate Antigravity server definitions                |
-| dotagents skills at `~/.agents/skills/` | `~/.gemini/config/skills/`                  | Antigravity skill directory symlink                    |
+| Source                                  | Installed location                                                          | Management                                             |
+| --------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------ |
+| `global/AGENTS.md`                      | `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.config/opencode/AGENTS.md` | Shared instruction symlinks                            |
+| `agents/agents.toml`                    | `~/.agents/agents.toml`                                                     | Generated dotagents manifest                           |
+| `agents/agents.lock`                    | `~/.agents/agents.lock`                                                     | Lockfile symlink                                       |
+| `agents/private/`                       | `~/.agents/private/`                                                        | Optional, gitignored local skills                      |
+| `claude/settings.json`                  | `~/.claude/settings.json`                                                   | Merge preferences, retaining generated plugin settings |
+| `claude/statusline.sh`                  | `~/.claude/statusline.sh`                                                   | App-specific symlink                                   |
+| `codex/config.toml`                     | `~/.codex/config.toml`                                                      | Merge preferences, retaining local settings            |
+| `antigravity/config.json`               | `~/.gemini/config/config.json`                                              | Merge preferences, retaining local settings            |
+| `agents/agents.toml` MCP entries        | `~/.gemini/config/mcp_config.json`                                          | Generate Antigravity server definitions                |
+| `agents/agents.toml` MCP entries        | `~/.config/opencode/opencode.json`                                          | Generate OpenCode server definitions                   |
+| dotagents skills at `~/.agents/skills/` | `~/.gemini/config/skills/`                                                  | Antigravity skill directory symlink                    |
+| dotagents skills at `~/.agents/skills/` | OpenCode global compatibility source                                        | Read in place; no copy                                 |
+| OpenCode-targeted plugin skills         | `~/.config/opencode/skills/`                                                | dotagents-managed plugin links                         |
 
 Antigravity paths are managed only when it is enabled in the top-level `agents`
 list. Plugin skills and supporting resources are then projected to
 `~/.gemini/config/plugins/<name>/` for each plugin targeting Antigravity.
 
-The existing OpenCode instruction symlink is also retained. Project trust and unrelated local settings survive preference merges. Declared
+OpenCode is a first-class dotagents client. It reads the standalone skills in
+`~/.agents/skills/` directly, so they are shared without an extra copied link;
+plugin skills are linked into `~/.config/opencode/skills/`, and global MCP
+servers are merged into `~/.config/opencode/opencode.json`. The bootstrap script
+links the shared instruction file to `~/.config/opencode/AGENTS.md`. Project trust and unrelated local settings survive preference merges. Declared
 plugins are enabled on every installation, including previously disabled ones.
 Removed managed plugins are disabled; their caches and persistent data are retained.
 Unrelated plugins are preserved. `~/.agents/dotfiles-state.json` remembers managed
@@ -66,7 +73,7 @@ receive timestamped backups.
 Edit `agents/agents.toml` to add or remove skills, servers, or plugins, then run
 `make agents-install`. The installer runs dotagents `install` to refresh
 dependencies and generated runtime artifacts, then reconciles managed client state. Use `targets` to select
-Claude, Codex, and Antigravity for each plugin. Native plugin sources and selectors
+Claude, Codex, OpenCode, and Antigravity for each plugin. Native plugin sources and selectors
 are declared in the same manifest, for example:
 
 ```toml
@@ -78,6 +85,9 @@ claude = "example@claude-plugins-official"
 codex = "example@claude-plugins-official"
 targets = ["claude", "codex", "antigravity"]
 ```
+
+OpenCode plugins must be portable. A native marketplace plugin cannot target
+OpenCode because it has no native plugin selector.
 
 App preference files contain app settings only. Edit the source inventory and use
 `make agents-install`; edits made directly to the generated runtime manifest will
@@ -99,8 +109,8 @@ A server can also assign ownership to a specific plugin (or vary by client):
 [[mcp]]
 name = "service"
 url = "https://mcp.example.com"
-owner = { claude = "service-plugin", codex = "service-plugin", antigravity = "global" }
-targets = ["claude", "codex", "antigravity"]
+owner = { claude = "service-plugin", codex = "service-plugin", opencode = "service-plugin", antigravity = "global" }
+targets = ["claude", "codex", "opencode", "antigravity"]
 ```
 
 Downloaded source bundles retain their upstream definitions.
@@ -144,7 +154,7 @@ OAuth servers still require signing in separately in each app.
 
 ## Antigravity compatibility
 
-Antigravity is enabled in the configuration (`agents = ["claude", "codex", "antigravity"]`). Running `make agents-install`:
+Antigravity is enabled in the configuration (`agents = ["claude", "codex", "opencode", "antigravity"]`). Running `make agents-install`:
 
 1. Applies `antigravity/config.json` preferences to `~/.gemini/antigravity-cli/antigravity_settings.json`.
 2. Links shared instructions to `~/.gemini/GEMINI.md`.

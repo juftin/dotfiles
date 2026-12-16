@@ -1,5 +1,5 @@
 version = 1
-agents = ["claude", "codex", "antigravity"]
+agents = ["claude", "codex", "opencode", "antigravity"]
 
 ####################################################
 # Skills
