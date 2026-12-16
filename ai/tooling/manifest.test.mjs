@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
+import { parse } from "smol-toml";
 import { dotagentsConfig, mcpOwner, pluginPlan, pluginServers } from "./manifest.mjs";
 import { reconcilePlugins } from "./config.mjs";
 
@@ -28,6 +30,62 @@ const manifest = {
         { name: "datadog", owner: "ced", targets: ["claude", "codex"] },
     ],
 };
+
+const opencodeManifest = {
+    ...manifest,
+    agents: ["claude", "codex", "opencode", "antigravity"],
+    plugins: manifest.plugins.map((plugin) =>
+        plugin.name === "notion"
+            ? { ...plugin, targets: ["claude", "codex", "antigravity"] }
+            : plugin,
+    ),
+};
+
+test("the source inventory enables OpenCode as a dotagents target", () => {
+    const source = parse(
+        readFileSync(new URL("../agents/agents.toml", import.meta.url), "utf8"),
+    );
+    assert.ok(source.agents.includes("opencode"));
+    assert.ok(dotagentsConfig(source).agents.includes("opencode"));
+});
+
+test("OpenCode shares global skills and receives portable plugin projections", () => {
+    const result = dotagentsConfig(opencodeManifest);
+    assert.deepEqual(result.agents, ["claude", "codex", "opencode"]);
+    assert.deepEqual(result.plugins, [
+        {
+            name: "astral",
+            source: "example/astral",
+            targets: ["claude", "codex", "opencode"],
+        },
+        { name: "ced", source: "example/ced", targets: ["claude", "codex"] },
+    ]);
+    assert.deepEqual(result.mcp, [
+        { name: "github", url: "https://github.example/mcp" },
+    ]);
+    assert.equal(mcpOwner(opencodeManifest, "github", "opencode"), "global");
+    assert.deepEqual(
+        pluginPlan(opencodeManifest, "opencode").map((plugin) => plugin.name),
+        ["astral"],
+    );
+    assert.equal(pluginPlan(opencodeManifest, "opencode")[0].id, "astral");
+});
+
+test("native marketplace plugins cannot target OpenCode", () => {
+    assert.throws(
+        () =>
+            dotagentsConfig({
+                ...manifest,
+                agents: ["claude", "codex", "opencode", "antigravity"],
+                plugins: manifest.plugins.map((plugin) =>
+                    plugin.name === "notion"
+                        ? { ...plugin, targets: ["claude", "codex", "opencode"] }
+                        : plugin,
+                ),
+            }),
+        /OpenCode plugins must be portable: notion/,
+    );
+});
 
 test("one inventory generates only supported dotagents targets and resources", () => {
     const result = dotagentsConfig(manifest);
