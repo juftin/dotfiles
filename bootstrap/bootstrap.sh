@@ -222,6 +222,9 @@ function install_binary() {
 # Install fzf binary
 ###########################
 function install_fzf() {
+	if command -v fzf &>/dev/null; then
+		return 0
+	fi
 	local temp_dir=$(mktemp -d)
 	pushd "${temp_dir}" &>/dev/null
 	install_binary fzf https://raw.githubusercontent.com/junegunn/fzf/refs/heads/master/install bash --bin
