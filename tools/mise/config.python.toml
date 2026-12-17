@@ -1,0 +1,39 @@
+##########################################################
+##################### PYTHON TOOLS #######################
+##########################################################
+
+[tools]
+"pipx:aws-sso-util" = "latest"
+"pipx:awsume[fuzzy,console]" = "latest"
+# "pipx:batrachian-toad" = "latest" # requires Python >=3.14; watchdog 6.0.0 fails to compile on macOS SDK 26.0
+"pipx:browsr[all]" = "latest"
+"pipx:camply[all]" = "latest"
+"pipx:cookiecutter" = "latest"
+"pipx:copier" = "latest"
+# "pipx:dunk" = "latest" # no stable versions on PyPI
+"pipx:dunk" = "0.5.0b0"
+"pipx:dvc" = "latest"
+# "pipx:gh-beads" = "latest" # not published on PyPI
+# "pipx:gh-maintainer" = "latest" # not published on PyPI
+"pipx:glances" = "latest"
+"pipx:hatch" = { version = "latest", uvx_args = "--with pip" }
+"pipx:hatch-pip-compile" = "latest"
+"pipx:httpie" = "latest"
+"pipx:ipython" = "latest"
+"pipx:jupyterlab" = { version = "latest", uvx_args = "--with pandas --with numpy --with s3fs --with pyarrow --with scikit-learn" }
+"pipx:keyring" = { version = "latest", uvx_args = "--with keyrings.codeartifact" }
+"pipx:llm" = "latest"
+"pipx:llm-term[all]" = { version = "latest", uvx_args = "--python 3.12" }
+"pipx:lunchable[all]" = "latest"
+"pipx:lunchmoney-app" = "latest"
+"pipx:pdm" = "latest"
+"pipx:pls" = "latest"
+"pipx:poetry" = "latest"
+"pipx:pre-commit" = { version = "latest", uvx_args = "--with pre-commit-uv" }
+"pipx:prek" = "latest"
+"pipx:pyrefly" = "latest"
+"pipx:pyright" = "latest"
+"pipx:rich-cli" = "latest"
+"pipx:ruff" = "latest"
+"pipx:thefuck" = { version = "latest", uvx_args = "--python 3.11" }
+"pipx:toolong" = "latest"

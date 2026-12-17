@@ -1,0 +1,29 @@
+##########################################################
+################## DOTFILES BOOTSTRAP ####################
+##########################################################
+# Enables: mise bootstrap --from https://github.com/juftin/dotfiles.git
+
+[dotfiles]
+"~/.config/mise/config.toml" = "tools/mise/config.toml"
+"~/.config/mise/config.tools.toml" = "tools/mise/config.tools.toml"
+"~/.config/mise/config.python.toml" = "tools/mise/config.python.toml"
+"~/.config/mise/config.pkgs-macos.toml" = "tools/mise/config.pkgs-macos.toml"
+"~/.config/mise/config.pkgs-admin.toml" = "tools/mise/config.pkgs-admin.toml"
+"~/.config/mise/config.pkgs-linux.toml" = "tools/mise/config.pkgs-linux.toml"
+
+[tasks.bootstrap]
+description = "Initialize submodules, oh-my-zsh plugins, and dotagents"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+DOTFILES_DIR="${MISE_CONFIG_ROOT:-$HOME/.dotfiles}"
+git -C "${DOTFILES_DIR}" submodule update --init --recursive --jobs 4
+mkdir -p "${DOTFILES_DIR}/ai/agents/private" "${HOME}/.agents/skills"
+if [ "${DOTFILES_SKIP_AGENTS:-0}" != "1" ] && command -v node >/dev/null 2>&1; then
+  TOOLING_DIR="${DOTFILES_DIR}/ai/tooling"
+  if ! cmp -s "${TOOLING_DIR}/package-lock.json" "${TOOLING_DIR}/node_modules/.package-lock.json"; then
+    npm ci --prefix "${TOOLING_DIR}" --ignore-scripts --no-audit --no-fund --silent
+  fi
+  node "${TOOLING_DIR}/install.mjs"
+fi
+"""

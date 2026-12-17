@@ -1,0 +1,54 @@
+##########################################################
+####################### CLI TOOLS ########################
+##########################################################
+
+[tools]
+
+##########################################
+# Language Runtimes
+##########################################
+
+bun = "latest"
+go = "latest"
+java = ["latest", "21"]
+python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
+rust = "latest"
+zig = "0.15"
+
+##########################################
+# Cross-Platform CLIs
+##########################################
+
+1password-cli = "latest"
+awscli = "latest"
+bat = "latest"
+checkov = "latest"
+claude-code = "latest"
+codex = "latest"
+copilot = "latest"
+delta = "latest"
+difftastic = "latest"
+dua = "latest"
+fx = "latest"
+git-lfs = "latest"
+helm = "latest"
+jc = "latest"
+jq = "latest"
+k9s = "latest"
+kind = "latest"
+kustomize = "latest"
+neovim = "latest"
+opencode = "latest"
+opentofu = "latest"
+pnpm = "latest"
+ripgrep = "latest"
+sops = "latest"
+task = "latest"
+terraform = "latest"
+terraform-docs = "latest"
+terragrunt = "latest"
+tmux = "latest"
+wrangler = "latest"
+yq = "latest"
+"github:github/github-mcp-server" = "latest"
+"github:lindell/multi-gitter" = "latest"

@@ -1,0 +1,44 @@
+##########################################################
+#################### LINUX PACKAGES ######################
+##########################################################
+
+[bootstrap.packages]
+
+##########################################
+# Debian / Ubuntu
+##########################################
+
+"apt:build-essential" = "latest"
+"apt:htop" = "latest"
+"apt:nano" = "latest"
+"apt:tree" = "latest"
+"apt:wget" = "latest"
+
+##########################################
+# RHEL / Fedora / Amazon Linux
+##########################################
+
+"dnf:gcc" = "latest"
+"dnf:htop" = "latest"
+"dnf:nano" = "latest"
+"dnf:tree" = "latest"
+"dnf:wget" = "latest"
+
+##########################################
+# Arch Linux
+##########################################
+
+"pacman:base-devel" = "latest"
+"pacman:htop" = "latest"
+"pacman:nano" = "latest"
+"pacman:tree" = "latest"
+"pacman:wget" = "latest"
+
+##########################################
+# Linux Dotfiles
+##########################################
+
+[dotfiles]
+"~/.config/hatch/config.toml" = "~/.dotfiles/tools/hatch/config.toml"
+"~/.config/pypoetry/config.toml" = "~/.dotfiles/tools/poetry/config.toml"
+"~/.config/Code/User/settings.json" = "~/.dotfiles/tools/vscode/settings.json"

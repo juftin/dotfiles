@@ -25,8 +25,6 @@ your terminal experience more productive and enjoyable:
     -   [oh-my-zsh/macos] - macOS-specific configuration for zsh
     -   [oh-my-zsh/z] - Tracks your most used directories, based on 'frecency'
     -   [oh-my-zsh/web-search] - Search the web from the terminal
-    -   [oh-my-zsh/nvm] -nvm (the Node Version Manager) plugin
-    -   [oh-my-zsh/asdf] - asdf (the extendable version manager) plugin
     -   [zdharma-continuum/fast-syntax-highlighting] - Syntax highlighting for zsh
     -   [zsh-users/zsh-autosuggestions] - Fish-like autosuggestions for zsh
     -   [zsh-users/zsh-completions] - Additional completion definitions for zsh
@@ -84,12 +82,8 @@ make | sed 's/\x1b\[[0-9;]*m//g'
 
 ### Executables
 
--   [aptfile]: Install packages from a file using `apt-get`
 -   [has]: Check if a program exists, and its version
 -   [now]: Get the current date and time
--   [pacapt]: Universal package manager wrapper
--   `uv-tool-utils`: Additional utilities for `uv tool`
--   `xbrew` - x86 homebrew (macOS only)
 
 ## Python
 
@@ -133,29 +127,8 @@ project template.
 ??? important "Neovim on Linux"
 
     Not all linux distributions have the latest version of Neovim available
-    in their package managers. If this is the case, it is recommended
-    to build Neovim from source to get the latest version. The `dotfiles`
-    project has exposed a simple command to do this for you:
-
-    ```shell
-    dotfiles nvim-build
-    ```
-
-    Building Neovim from source requires a number of dependencies, which can be
-    installed manually:
-
-    === "apt-get"
-
-        ```shell
-        apt-get install ninja-build gettext cmake unzip curl build-essential
-        ```
-
-    === "yum (supports direct install)"
-
-        ```shell
-        yum install gcc gcc-c++
-        yum install neovim
-        ```
+    in their package managers. `dotfiles` installs the latest Neovim release
+    via `mise` (`MISE_ENV=tools mise install neovim`).
 
 ## Applications and Tools
 
@@ -169,8 +142,8 @@ project template.
 
 ### macOS
 
-A good number of macOS-specific applications are installed via Homebrew,
-they're enumerated in the `macos/Brewfile` which is documented in the
+A good number of macOS-specific applications are installed via `mise` (`brew:` and `brew-cask:`),
+they're enumerated in `tools/mise/config.pkgs-macos.toml` which is documented in the
 [dependencies](../dotfiles/dependencies.md) section.
 
 -   [Hammerspoon](https://www.hammerspoon.org/) - installation of the
@@ -180,8 +153,8 @@ they're enumerated in the `macos/Brewfile` which is documented in the
 
 ### Linux
 
-Similarly, a good number of Linux-specific applications are installed via Apt,
-they're enumerated in the `linux/Aptfile` which is documented in the
+Similarly, Linux system/build packages are managed via `mise` (`apt:`, `dnf:`, `pacman:`),
+they're enumerated in `tools/mise/config.pkgs-linux.toml` which is documented in the
 [dependencies](../dotfiles/dependencies.md) section.
 
 [OhMyBash]: https://github.com/ohmybash/oh-my-bash
@@ -199,15 +172,11 @@ they're enumerated in the `linux/Aptfile` which is documented in the
 [oh-my-zsh/macos]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/macos
 [oh-my-zsh/autojump]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/autojump
 [oh-my-zsh/web-search]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/web-search
-[oh-my-zsh/nvm]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/nvm
 [oh-my-zsh/z]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/z
-[oh-my-zsh/asdf]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/asdf
 [zsh-users/zsh-completions]: https://github.com/zsh-users/zsh-completions
 [zsh-users/zsh-history-substring-search]: https://github.com/zsh-users/zsh-history-substring-search
 [GitHub CLI]: https://cli.github.com/
 [awsume]: https://awsu.me/
-[aptfile]: https://github.com/seatgeek/bash-aptfile
 [has]: https://github.com/kdabir/has
 [now]: https://github.com/apankrat/now.sh
-[pacapt]: https://github.com/icy/pacapt
 [uv]: https://github.com/astral-sh/uv

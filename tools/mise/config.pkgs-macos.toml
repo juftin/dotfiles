@@ -1,0 +1,84 @@
+##########################################################
+#################### MACOS PACKAGES ######################
+##########################################################
+
+[bootstrap.brew]
+adopt = true
+
+[bootstrap.packages]
+
+##########################################
+# Core Formulae
+##########################################
+
+"brew:beads" = "latest"
+"brew:ca-certificates" = "latest"
+"brew:coreutils" = "latest"
+"brew:curl" = "latest"
+"brew:ffmpeg" = "latest"
+"brew:gemini-cli" = "latest" # node-pty fails to compile from source on macOS SDK 27.2
+"brew:gettext" = "latest"
+"brew:git" = "latest"
+"brew:gnupg" = "latest"
+"brew:grep" = "latest"
+"brew:htop" = "latest"
+"brew:inshellisense" = "latest"
+"brew:jira-cli" = "latest"
+"brew:libomp" = "latest"
+"brew:make" = "latest"
+"brew:nano" = "latest"
+"brew:tree" = "latest"
+"brew:wget" = "latest"
+
+##########################################
+# GUI Casks
+##########################################
+
+"brew-cask:1password" = { version = "latest", appdir = "/Applications" }
+"brew-cask:amazon-q" = "latest"
+"brew-cask:android-commandlinetools" = "latest"
+"brew-cask:android-studio" = "latest"
+"brew-cask:balenaetcher" = "latest"
+"brew-cask:caffeine" = "latest"
+"brew-cask:cyberduck" = "latest"
+"brew-cask:dbeaver-community" = "latest"
+"brew-cask:github" = "latest"
+"brew-cask:google-chrome" = "latest"
+"brew-cask:hammerspoon" = "latest"
+"brew-cask:iterm2" = "latest"
+"brew-cask:lens" = "latest"
+"brew-cask:maccy" = "latest"
+"brew-cask:ollama-app" = { version = "latest", appdir = "/Applications" }
+"brew-cask:obsidian" = "latest"
+"brew-cask:rex-app" = "latest"
+"brew-cask:slack" = "latest"
+"brew-cask:vivaldi" = "latest"
+"brew-cask:vlc" = "latest"
+
+##########################################
+# Fonts
+##########################################
+
+"brew-cask:font-fontawesome" = "latest"
+"brew-cask:font-meslo-lg-nerd-font" = "latest"
+
+##########################################
+# AI Apps
+##########################################
+
+"brew-cask:antigravity" = "latest"
+"brew-cask:antigravity-cli" = "latest"
+"brew-cask:chatgpt" = "latest"
+"brew-cask:claude" = "latest"
+"brew-cask:t3-code" = "latest"
+
+##########################################
+# macOS Dotfiles
+##########################################
+
+[dotfiles]
+"~/Library/Application Support/hatch/config.toml" = "~/.dotfiles/tools/hatch/config.toml"
+"~/Library/Application Support/pypoetry/config.toml" = "~/.dotfiles/tools/poetry/config.toml"
+"~/Library/Application Support/Code/User/settings.json" = "~/.dotfiles/tools/vscode/settings.json"
+"~/.hammerspoon" = "~/.dotfiles/tools/hammerspoon"
+"~/Library/Application Support/com.mitchellh.ghostty/config" = "~/.dotfiles/tools/ghostty/config"

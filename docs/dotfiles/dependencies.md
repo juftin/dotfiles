@@ -1,129 +1,95 @@
 # Dependencies
 
-_Almost all_ of the dependencies in this project are managed via a
-file themselves. For macOS, we use a [Homebrew](https://brew.sh/)
-[Brewfile](https://github.com/Homebrew/homebrew-bundle). In Linux,
-an [Aptfile](https://github.com/seatgeek/bash-aptfile) is used.
+Dependencies in this project are managed with [mise](https://mise.jdx.dev/) using a
+minimal base configuration and `MISE_ENV` overlays under `tools/mise/`:
 
-These files are located in the `dotfiles` directory under `macos` and `linux`,
-respectively.
+-   **`tools/mise/config.toml`**: minimal base tools (`fzf`, `gh`, `node`, `starship`, `uv`, `zoxide`) installed automatically by `bootstrap.sh`
+-   **`tools/mise/config.tools.toml`**: full cross-platform CLI tools and language runtimes (`MISE_ENV=tools`)
+-   **`tools/mise/config.python.toml`**: Python CLI tools via `pipx:`/`uvx` (`MISE_ENV=python`)
+-   **`tools/mise/config.pkgs-macos.toml`**: macOS Homebrew formulae, GUI casks, and fonts (`MISE_ENV=pkgs-macos`)
+-   **`tools/mise/config.pkgs-admin.toml`**: macOS admin casks requiring `sudo` (`dotfiles deps-admin`)
+-   **`tools/mise/config.pkgs-linux.toml`**: Linux system/build packages for `apt`, `dnf`, and `pacman` (`MISE_ENV=pkgs-linux`)
 
 ## Installation
 
-The `dotfiles deps` command will install the right dependencies for
-the current operating system. See the [macOS](#macos) and [Linux](#linux)
-sections for the manual installation steps.
+The `dotfiles deps` command installs the full workstation profile for the current
+operating system (`tools,python,pkgs-macos` on macOS or `tools,python,pkgs-linux` on Linux):
 
 ```shell
 dotfiles deps
 ```
 
-### Linux
+### Manual Usage
 
-```shell
-bash ~/.dotfiles/bin/aptfile ~/.dotfiles/linux/Aptfile
-```
+=== "macOS"
 
-<details><summary>📄 Aptfile</summary>
+    ```shell
+    MISE_ENV=tools,python,pkgs-macos mise install
+    MISE_ENV=tools,python,pkgs-macos mise bootstrap packages apply
+    ```
+
+=== "Linux"
+
+    ```shell
+    MISE_ENV=tools,python,pkgs-linux mise install
+    MISE_ENV=tools,python,pkgs-linux mise bootstrap packages apply
+    ```
+
+<details><summary>📄 Base (tools/mise/config.toml)</summary>
 <p>
 
-```shell
---8<-- "linux/Aptfile"
+```toml
+--8<-- "tools/mise/config.toml"
 ```
 
 </p>
 </details>
 
-??? note "Non-Debian Distributions"
-
-    Not all Linux distributions use `apt-get` as their package manager. If you
-    are using a `dnf` / `yum` based distribution, the dependencies are enumerated
-    in different files.
-
-    ??? note "📄 Yumfile"
-
-        ```shell
-        --8<-- "linux/Yumfile"
-        ```
-
-    ??? note "📄 AmazonLinuxfile"
-
-        ```shell
-        --8<-- "linux/AmazonLinuxfile"
-        ```
-
-### macOS
-
-=== "brew"
-
-    ```shell
-    brew bundle --file ~/.dotfiles/macos/Brewfile
-    ```
-
-=== "dotfiles"
-
-    ```shell
-    dotfiles brew-bundle
-    ```
-
-<details><summary>📄 Brewfile</summary>
+<details><summary>📄 CLI Tools & Runtimes (tools/mise/config.tools.toml)</summary>
 <p>
 
-```shell
---8<-- "macos/Brewfile"
+```toml
+--8<-- "tools/mise/config.tools.toml"
 ```
 
 </p>
 </details>
 
-#### Cleanup
-
-After installing the dependencies, you can run the `cleanup` command to remove
-any non-specific dependencies. Add the `--force` flag to actually remove the
-packages.
-
-=== "brew"
-
-    ```shell
-    brew bundle cleanup --file ~/.dotfiles/macos/Brewfile
-    ```
-
-=== "dotfiles"
-
-    ```shell
-    dotfiles brew-cleanup
-    ```
-
-=== "dotfiles (--force)"
-
-    ```shell
-    dotfiles brew-cleanup-force
-    ```
-
-### Python
-
-This project uses [uv tool](https://docs.astral.sh/uv/concepts/tools/) to install Python CLI
-tools globally. It also includes a `uv-tool-utils` executable to help manage these
-tools on a single `UvToolFile`:
-
-=== "uv-tool-utils"
-
-    ```shell
-    uv-tool-utils install-file ~/.dotfiles/tools/uv/UvToolFile
-    ```
-
-=== "dotfiles"
-
-    ```shell
-    dotfiles uv-tools-install-all
-    ```
-
-<details><summary>📄 PipFile</summary>
+<details><summary>📄 Python Tools (tools/mise/config.python.toml)</summary>
 <p>
 
-```shell
---8<-- "tools/uv/UvToolFile"
+```toml
+--8<-- "tools/mise/config.python.toml"
 ```
 
 </p>
 </details>
+
+<details><summary>📄 macOS Packages (tools/mise/config.pkgs-macos.toml)</summary>
+<p>
+
+```toml
+--8<-- "tools/mise/config.pkgs-macos.toml"
+```
+
+</p>
+</details>
+
+<details><summary>📄 Linux Packages (tools/mise/config.pkgs-linux.toml)</summary>
+<p>
+
+```toml
+--8<-- "tools/mise/config.pkgs-linux.toml"
+```
+
+</p>
+</details>
+
+## Cleanup
+
+To remove unused `mise` tool versions or unconfigured system packages:
+
+```shell
+mise prune --dry-run
+MISE_ENV=tools,python,pkgs-macos mise bootstrap packages status
+```
