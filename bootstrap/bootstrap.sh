@@ -408,6 +408,9 @@ function symlink_ai_files() {
 	# OpenCode
 	mkdir -p "${HOME}/.config/opencode"
 	symlink_item "${DOTFILES_DIR}/ai/global/AGENTS.md" "${HOME}/.config/opencode/AGENTS.md"
+	# Antigravity
+	mkdir -p "${HOME}/.gemini"
+	symlink_item "${DOTFILES_DIR}/ai/global/AGENTS.md" "${HOME}/.gemini/GEMINI.md"
 }
 
 function symlink_dotfiles() {
