@@ -95,8 +95,6 @@ productive and enjoyable:
     -   [oh-my-zsh/macos] - macOS-specific configuration for zsh
     -   [oh-my-zsh/z] - Tracks your most used directories, based on 'frecency'
     -   [oh-my-zsh/web-search] - Search the web from the terminal
-    -   [oh-my-zsh/nvm] -nvm (the Node Version Manager) plugin
-    -   [oh-my-zsh/asdf] - asdf (the extendable version manager) plugin
     -   [zdharma-continuum/fast-syntax-highlighting] - Syntax highlighting for zsh
     -   [zsh-users/zsh-autosuggestions] - Fish-like autosuggestions for zsh
     -   [zsh-users/zsh-completions] - Additional completion definitions for zsh
@@ -113,9 +111,7 @@ productive and enjoyable:
 [oh-my-zsh/macos]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/macos
 [oh-my-zsh/autojump]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/autojump
 [oh-my-zsh/web-search]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/web-search
-[oh-my-zsh/nvm]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/nvm
 [oh-my-zsh/z]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/z
-[oh-my-zsh/asdf]: https://github.com/ohmyzsh/ohmyzsh/tree/master/plugins/asdf
 [zsh-users/zsh-completions]: https://github.com/zsh-users/zsh-completions
 [zsh-users/zsh-history-substring-search]: https://github.com/zsh-users/zsh-history-substring-search
 [homebrew.png]: https://i.imgur.com/cZuyeHS.png

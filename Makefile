@@ -9,8 +9,12 @@ bootstrap: ## Initialize the project by running the bootstrap script.
 	$(SHELL) $(MAKE_DIR)/bootstrap/bootstrap.sh
 
 .PHONY: deps
-deps: ## Install dependencies for the project based on the OS.
+deps: ## Install full workstation dependencies using mise.
 	$(SHELL) "$(MAKE_DIR)/bin/dotfiles-project-deps"
+
+.PHONY: deps-admin
+deps-admin: ## Install admin macOS packages via mise (requires sudo).
+	MISE_ENV=pkgs-admin MISE_BREW_CASK_OPT_APPDIR="$${MISE_BREW_CASK_OPT_APPDIR:-$${HOME}/Applications}" mise bootstrap packages apply --yes
 
 .PHONY: sync
 sync: ## Update the project and its submodules.
@@ -32,58 +36,11 @@ agents-check: ## Check the global dotagents installation.
 agents-test: ## Test agent configuration merging and Antigravity generation.
 	npm --prefix "$(MAKE_DIR)/ai/tooling" test
 
-##@ macOS 🍏
-
-.PHONY: brew-bundle
-brew-bundle: ## Install packages from the Brewfile.
-	@echo "Installing packages from Brewfile 📦"
-	brew bundle --upgrade --file "$(MAKE_DIR)/macos/Brewfile"
-	@echo "Packages installed successfully 🎉"
-
-.PHONY: brew-cleanup
-brew-cleanup: ## Cleanup Homebrew, remove unused packages (dry-run).
-	@echo "Homebrew cleanup summary 🧹"
-	brew bundle cleanup --file "$(MAKE_DIR)/macos/Brewfile"
-	@echo "Homebrew cleanup summary complete 🎉"
-
-.PHONY: brew-cleanup-force
-brew-cleanup-force: ## Cleanup Homebrew, remove unused packages.
-	@echo "Cleaning up Homebrew 🧹"
-	brew bundle cleanup --force --file "$(MAKE_DIR)/macos/Brewfile"
-	@echo "Homebrew cleaned up successfully 🎉"
-
-##@ python 🐍
-
 .PHONY: python-install-all
-python-install-all: ## Install all python versions onto your system.
-	@echo "Installing all python versions into ~/.local/bin 🐍"
-	uv python install 3.13 3.12 3.11 3.10 3.9
-	uv python install 3.12 --default --preview-features python-install-default
+python-install-all: ## Install all python versions via mise.
+	@echo "Installing Python versions via mise 🐍"
+	MISE_ENV=tools mise install python --yes
 	@echo "Python versions installed successfully 🎉"
-
-.PHONY: uv-tool-install-all
-uv-tool-install-all: ## Install Python CLI packages from PipFile
-	@echo "Installing Python packages from UvToolFile 📦"
-	$(MAKE_DIR)/bin/uv-tool-utils install-file "$(MAKE_DIR)/tools/uv/UvToolFile"
-	@echo "Python packages installed successfully 🎉"
-
-.PHONY: uv-install
-uv-install: ## Install uv Python manager.
-	$(MAKE_DIR)/bin/uv-install
-
-##@ nvim 🌌
-
-.PHONY: nvim-build
-nvim-build: ## Build Neovim from source.
-	@echo "Building Neovim from source 🚀"
-	$(MAKE_DIR)/bin/neovim-install
-	@echo "Neovim built successfully 🎉"
-
-##@ rust 🦀
-
-.PHONY: rust-install
-rust-install: ## Install Rust and its components.
-	$(MAKE_DIR)/bin/rust-install
 
 ##@ general 🌐
 

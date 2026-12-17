@@ -51,15 +51,25 @@ const servers = antigravityEnabled
       )
     : {};
 
-for (const agent of ["claude", "codex"]) {
-    if (plans[agent].length === 0) continue;
-    const available = spawnSync(agent, ["--version"], { stdio: "ignore" });
-    if (available.error || available.status !== 0) {
-        throw new Error(
-            agent + " CLI is required; install it before make agents-install.",
-        );
-    }
-}
+const needsCli = {
+    claude:
+        plans.claude.length > 0 ||
+        (antigravityEnabled && plans.antigravity.some((plugin) => plugin.native)),
+    codex: plans.codex.length > 0,
+};
+const availableAgents = new Set(
+    ["claude", "codex"].filter((agent) => {
+        if (!needsCli[agent]) return false;
+        const available = spawnSync(agent, ["--version"], { stdio: "ignore" });
+        if (available.error || available.status !== 0) {
+            if (plans[agent].length > 0) {
+                console.warn(`Skipping ${agent} plugins (${agent} CLI not found).`);
+            }
+            return false;
+        }
+        return true;
+    }),
+);
 
 const effectiveManifest = join(userHome, ".agents/agents.toml");
 if (existsSync(effectiveManifest) && lstatSync(effectiveManifest).isSymbolicLink()) {
@@ -190,6 +200,28 @@ if (claudeMarketplace) {
 
 // Native plugin sources and selectors come exclusively from agents.toml.
 for (const agent of ["claude", "codex"]) {
+    if (!availableAgents.has(agent)) {
+        if (
+            plans[agent].length === 0 &&
+            (previousState.plugins?.[agent]?.length ?? 0) > 0
+        ) {
+            const path = agent === "claude" ? claudePath : codexPath;
+            const config = readConfig(path, agent === "claude" ? JSON.parse : parse);
+            const next = reconcilePlugins(
+                config,
+                agent,
+                [],
+                previousState.plugins?.[agent] ?? [],
+            );
+            saveConfig(
+                path,
+                agent === "claude"
+                    ? JSON.stringify(next, null, 4) + "\n"
+                    : stringify(next),
+            );
+        }
+        continue;
+    }
     const native = plans[agent].filter((plugin) => plugin.native);
     const known =
         agent === "claude"
@@ -250,17 +282,22 @@ for (const agent of ["claude", "codex"]) {
 }
 
 // Native installers can reuse caches even after the marketplace source changes.
-const codexInstalled = manifest.agents.includes("codex")
-    ? JSON.parse(
-          execFileSync("codex", ["plugin", "list", "--json"], { encoding: "utf8" }),
-      ).installed
-    : [];
-const claudeInstalled = manifest.agents.includes("claude")
-    ? JSON.parse(
-          execFileSync("claude", ["plugin", "list", "--json"], { encoding: "utf8" }),
-      )
-    : [];
+const codexInstalled =
+    plans.codex.length > 0 && availableAgents.has("codex")
+        ? JSON.parse(
+              execFileSync("codex", ["plugin", "list", "--json"], { encoding: "utf8" }),
+          ).installed
+        : [];
+const claudeInstalled =
+    plans.claude.length > 0 && availableAgents.has("claude")
+        ? JSON.parse(
+              execFileSync("claude", ["plugin", "list", "--json"], {
+                  encoding: "utf8",
+              }),
+          )
+        : [];
 for (const agent of ["claude", "codex"]) {
+    if (!availableAgents.has(agent)) continue;
     for (const plugin of plans[agent]) {
         const roots = pluginRoots(
             userHome,
@@ -285,20 +322,27 @@ if (antigravityEnabled) {
     const registry = readConfig(
         join(userHome, ".claude/plugins/installed_plugins.json"),
     );
-    const bundles = plans.antigravity.map((plugin) => {
+    const bundles = [];
+    for (const plugin of plans.antigravity) {
         const sourceRoot = plugin.native
             ? registry.plugins?.[plugin.claude]?.find((entry) => entry.scope === "user")
                   ?.installPath
             : join(userHome, ".agents/plugins", plugin.name);
         if (!sourceRoot || !existsSync(sourceRoot)) {
+            if (plugin.native && !availableAgents.has("claude")) {
+                console.warn(
+                    `Skipping Antigravity export for ${plugin.name} (claude CLI not found).`,
+                );
+                continue;
+            }
             throw new Error(
                 "Install the Claude plugin before exporting " +
                     plugin.name +
                     " to Antigravity.",
             );
         }
-        return { name: plugin.name, sourceRoot };
-    });
+        bundles.push({ name: plugin.name, sourceRoot });
+    }
     exportAntigravityPlugins(join(userHome, ".gemini/config/plugins"), bundles);
 }
 saveConfig(
@@ -311,7 +355,9 @@ saveConfig(
                     [
                         ...new Set([
                             ...(previousState.plugins?.[agent] ?? []),
-                            ...plans[agent].map((plugin) => plugin.id),
+                            ...(availableAgents.has(agent)
+                                ? plans[agent].map((plugin) => plugin.id)
+                                : []),
                         ]),
                     ],
                 ]),

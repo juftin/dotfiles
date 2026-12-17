@@ -1,0 +1,16 @@
+##########################################################
+################## MACOS ADMIN PACKAGES ##################
+##########################################################
+
+[bootstrap.brew]
+adopt = true
+
+[bootstrap.packages]
+"brew-cask:elgato-stream-deck" = "latest"
+"brew-cask:jetbrains-toolbox" = "latest"
+"brew-cask:logi-options+" = "latest"
+"brew-cask:orbstack" = { version = "latest", appdir = "/Applications" }
+"brew-cask:spotify" = "latest"
+"brew-cask:tailscale-app" = "latest"
+"brew-cask:visual-studio-code" = "latest"
+"brew-cask:zoom" = "latest"

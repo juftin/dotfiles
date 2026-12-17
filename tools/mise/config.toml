@@ -1,0 +1,64 @@
+##########################################################
+###################### MISE CONFIG #######################
+##########################################################
+
+[settings]
+idiomatic_version_file_enable_tools = ["python", "node", "go"]
+
+##########################################
+# Base Tools
+##########################################
+
+[tools]
+codex = "latest"
+fzf = "latest"
+gh = "latest"
+node = "lts"
+starship = "latest"
+uv = "latest"
+zoxide = "latest"
+
+##########################################
+# Dotfiles
+##########################################
+
+[dotfiles]
+
+# Shell
+"~/.shell_startup" = "~/.dotfiles/shell/.shell_startup"
+"~/.shell_vars" = "~/.dotfiles/shell/.shell_vars"
+"~/.shell_aliases" = "~/.dotfiles/shell/.shell_aliases"
+"~/.shell_functions" = "~/.dotfiles/shell/.shell_functions"
+"~/.config/starship.toml" = "~/.dotfiles/tools/starship/starship.toml"
+
+# Zsh
+"~/.oh-my-zsh" = "~/.dotfiles/bootstrap/oh-my-zsh"
+"~/.oh-my-zsh-custom/plugins/fast-syntax-highlighting" = "~/.dotfiles/bootstrap/fast-syntax-highlighting"
+"~/.oh-my-zsh-custom/plugins/zsh-autosuggestions" = "~/.dotfiles/bootstrap/zsh-autosuggestions"
+"~/.oh-my-zsh-custom/plugins/zsh-completions" = "~/.dotfiles/bootstrap/zsh-completions"
+"~/.zshrc" = "~/.dotfiles/shell/.zshrc"
+"~/.zprofile" = "~/.dotfiles/shell/.zprofile"
+
+# Bash
+"~/.oh-my-bash" = "~/.dotfiles/bootstrap/oh-my-bash"
+"~/.bash_profile" = "~/.dotfiles/shell/.bash_profile"
+"~/.bashrc" = "~/.dotfiles/shell/.bashrc"
+"~/.profile" = "~/.dotfiles/shell/.profile"
+
+# Git
+"~/.gitconfig" = "~/.dotfiles/git/.gitconfig"
+"~/.gitignore" = "~/.dotfiles/git/.gitignore"
+
+# Tools
+"~/.config/direnv" = "~/.dotfiles/tools/direnv"
+"~/.awsume" = "~/.dotfiles/tools/awsume"
+"~/.config/nvim" = "~/.dotfiles/tools/nvim"
+"~/.cargo/env" = "~/.dotfiles/tools/cargo/env"
+
+# AI
+"~/.agents/agents.lock" = "~/.dotfiles/ai/agents/agents.lock"
+"~/.agents/private" = "~/.dotfiles/ai/agents/private"
+"~/.claude/CLAUDE.md" = "~/.dotfiles/ai/global/AGENTS.md"
+"~/.claude/statusline.sh" = "~/.dotfiles/ai/claude/statusline.sh"
+"~/.codex/AGENTS.md" = "~/.dotfiles/ai/global/AGENTS.md"
+"~/.config/opencode/AGENTS.md" = "~/.dotfiles/ai/global/AGENTS.md"

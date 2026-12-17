@@ -2,6 +2,9 @@
 ############### ENV / ALIASES / FUNCTIONS ################
 ##########################################################
 
+# shell-startup
+[[ ! -f "${HOME}/.shell_startup" ]] || source "${HOME}/.shell_startup"
+
 # variables
 [[ ! -f "${HOME}/.shell_vars" ]] || source "${HOME}/.shell_vars"
 [[ ! -f "${HOME}/.bashenv" ]] || source "${HOME}/.bashenv"
@@ -26,7 +29,6 @@ export OSH="${HOME}/.oh-my-bash"
 # Oh My Bash Settings
 completions=(
 	awscli
-	brew
 	composer
 	docker
 	git
@@ -45,6 +47,11 @@ plugins=(
 	zoxide
 	fzf
 )
+
+# mise
+if command -v mise &>/dev/null; then
+	eval "$(mise activate bash)"
+fi
 
 source "${OSH}/oh-my-bash.sh"
 
@@ -68,10 +75,6 @@ HISTTIMEFORMAT='%F %T '
 if command -v thefuck &>/dev/null; then
 	eval "$(thefuck --alias)"
 	eval "$(thefuck --alias dang)"
-fi
-# mise
-if command -v mise &>/dev/null; then
-	eval "$(mise activate bash)"
 fi
 # orbstack
 if [[ -f "${HOME}/.orbstack/shell/init.bash" && -z ${_ORBSTACK_INIT} ]]; then
