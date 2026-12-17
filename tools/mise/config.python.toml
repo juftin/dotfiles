@@ -35,5 +35,6 @@
 "pipx:pyright" = "latest"
 "pipx:rich-cli" = "latest"
 "pipx:ruff" = "latest"
+"pipx:specify-cli" = "latest"
 "pipx:thefuck" = { version = "latest", uvx_args = "--python 3.11" }
 "pipx:toolong" = "latest"
