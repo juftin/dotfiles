@@ -1,18 +1,5 @@
 import { getAgent } from "@sentry/dotagents/dist/targets/registry.js";
-import { mcpOwner } from "./manifest.mjs";
-
-/** Serialize only the global MCP connections owned by this client. */
-export function globalMcp(manifest, agent) {
-    const servers = (manifest.mcp ?? []).filter(
-        (server) => mcpOwner(manifest, server.name, agent) === "global",
-    );
-    const serialized = Object.fromEntries(
-        servers.map((server) => getAgent(agent).serializeServer(server)),
-    );
-    return agent === "codex"
-        ? codexMcpAuth({ mcp_servers: serialized }, servers).mcp_servers
-        : serialized;
-}
+import { isCustomMcp, targets } from "./manifest.mjs";
 
 /** Merge portable preferences while retaining settings owned by each application. */
 export function mergeSettings(current, preferences) {
@@ -26,83 +13,42 @@ export function mergeSettings(current, preferences) {
     return merged;
 }
 
-/** Translate dotagents MCP declarations without depending on Antigravity interpolation. */
-export function antigravityServers(servers, environment) {
-    const expand = (value) =>
-        value.replace(/\$\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_, name) => {
-            if (!environment[name]) {
-                throw new Error(
-                    `Set ${name} before installing Antigravity MCP servers.`,
-                );
-            }
-            return environment[name];
-        });
+/** Expand `${VAR}` in a string from the environment; errors name only the variable. */
+function expand(value, environment) {
+    if (typeof value !== "string") return value;
+    return value.replace(/\$\{([A-Za-z_][A-Za-z0-9_]*)\}/g, (_, name) => {
+        if (!environment[name]) {
+            throw new Error(`Set ${name} before installing MCP servers.`);
+        }
+        return environment[name];
+    });
+}
+
+/** Serialize the servers dotagents cannot represent, using each client's own keys. */
+export function customMcp(manifest, agent, environment = process.env) {
+    const servers = (manifest.mcp ?? []).filter(
+        (server) => isCustomMcp(server) && targets(manifest, server).includes(agent),
+    );
     return Object.fromEntries(
-        servers.map((server) => {
-            const entry = server.url
-                ? { serverUrl: expand(server.url) }
-                : {
-                      command: expand(server.command),
-                      args: (server.args ?? []).map(expand),
-                  };
-            if (server.headers) {
-                entry.headers = Object.fromEntries(
-                    Object.entries(server.headers).map(([key, value]) => [
-                        key,
-                        expand(value),
-                    ]),
-                );
-            }
-            if (server.env?.length) {
-                entry.env = Object.fromEntries(
-                    server.env.map((name) => [name, expand(`\${${name}}`)]),
-                );
-            }
-            return [server.name, entry];
+        servers.map(({ targets: _, oauth, ...server }) => {
+            const [name, entry] = getAgent(agent).serializeServer(server);
+            if (!oauth?.[agent]) return [name, entry];
+            // OAuth client settings stay out of Git; resolve them when writing local config.
+            const resolved = Object.entries(oauth[agent]).map(([key, value]) => [
+                key,
+                expand(value, environment),
+            ]);
+            return [name, { ...entry, oauth: Object.fromEntries(resolved) }];
         }),
     );
 }
 
-/** Convert bearer placeholders to Codex's runtime environment authentication setting. */
-export function codexMcpAuth(current, servers) {
-    const result = structuredClone(current);
-    for (const server of servers) {
-        const token = /^Bearer \$\{([A-Za-z_][A-Za-z0-9_]*)\}$/.exec(
-            server.headers?.Authorization ?? "",
-        );
-        const entry = result.mcp_servers?.[server.name];
-        if (!token || !entry) continue;
-        entry.bearer_token_env_var = token[1];
-        delete entry.http_headers?.Authorization;
-        if (entry.http_headers && Object.keys(entry.http_headers).length === 0) {
-            delete entry.http_headers;
-        }
+/** Write custom servers, removing custom servers that no longer target this client. */
+export function applyCustomMcp(current, manifest, agent) {
+    const key = agent === "claude" ? "mcpServers" : "mcp_servers";
+    const servers = { ...current[key] };
+    for (const server of manifest.mcp ?? []) {
+        if (isCustomMcp(server)) delete servers[server.name];
     }
-    return result;
-}
-
-/** Enforce declared plugins and retire only previously managed plugin IDs. */
-export function reconcilePlugins(current, agent, desiredIds, previousIds = []) {
-    const result = structuredClone(current);
-    const key = agent === "claude" ? "enabledPlugins" : "plugins";
-    const suffix = agent === "claude" ? "@dotagents" : "@dotagents-local";
-    const entries = (result[key] ??= {});
-    const desired = new Set(desiredIds);
-    const managed = new Set([
-        ...previousIds,
-        ...Object.keys(entries).filter((id) => id.endsWith(suffix)),
-        ...desired,
-    ]);
-    for (const id of managed) {
-        const enabled = desired.has(id);
-        entries[id] = agent === "claude" ? enabled : { ...entries[id], enabled };
-    }
-    return result;
-}
-
-/** Replace previously managed servers while preserving user-added servers and settings. */
-export function mergeMcp(current, previousNames, servers, key = "mcpServers") {
-    const preserved = { ...current[key] };
-    for (const name of previousNames) delete preserved[name];
-    return { ...current, [key]: { ...preserved, ...servers } };
+    return { ...current, [key]: { ...servers, ...customMcp(manifest, agent) } };
 }
