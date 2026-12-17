@@ -19,7 +19,7 @@
 > check out the [manual installation](installation.md#manual-installation)
 > instructions.
 
-## Install any missing [dependencies](dependencies.md)
+## Install full workstation [dependencies](dependencies.md)
 
 ```shell
 dotfiles deps
@@ -27,18 +27,20 @@ dotfiles deps
 
 !!! note
 
-    This could also be done with `brew bundle` / `aptfile`
+    This runs `mise install` and `mise bootstrap packages apply` with the OS profile:
 
-    === "mac"
+    === "macOS"
 
         ```shell
-        brew bundle --file ~/.dotfiles/macos/Brewfile
+        MISE_ENV=tools,python,pkgs-macos mise install
+        MISE_ENV=tools,python,pkgs-macos mise bootstrap packages apply
         ```
 
-    === "linux"
+    === "Linux"
 
         ```shell
-        bash ~/.dotfiles/bin/aptfile ~/.dotfiles/linux/Aptfile
+        MISE_ENV=tools,python,pkgs-linux mise install
+        MISE_ENV=tools,python,pkgs-linux mise bootstrap packages apply
         ```
 
 ## Set `zsh` as the default shell

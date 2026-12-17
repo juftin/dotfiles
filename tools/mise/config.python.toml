@@ -1,0 +1,38 @@
+##########################################################
+##################### PYTHON TOOLS #######################
+##########################################################
+
+[tools]
+"pypi:aws-sso-util" = "latest"
+"pypi:awsume" = { version = "latest", extras = "fuzzy,console" }
+# "pypi:batrachian-toad" = "latest" # requires Python >=3.14; watchdog 6.0.0 fails to compile on macOS SDK 26.0
+"pypi:browsr" = { version = "latest", extras = "all" }
+"pypi:camply" = { version = "latest", extras = "all" }
+"pypi:cookiecutter" = "latest"
+"pypi:copier" = "latest"
+# "pypi:dunk" = "latest" # no stable versions on PyPI
+"pypi:dunk" = "0.5.0b0"
+"pypi:dvc" = "latest"
+"pypi:glances" = "latest"
+"pypi:hatch" = { version = "latest", uvx_args = "--with pip" }
+"pypi:hatch-pip-compile" = "latest"
+"pypi:httpie" = "latest"
+"pypi:ipython" = "latest"
+"pypi:jupyterlab" = { version = "latest", uvx_args = "--with pandas --with numpy --with s3fs --with pyarrow --with scikit-learn" }
+"pypi:keyring" = { version = "latest", uvx_args = "--with keyrings.codeartifact" }
+"pypi:llm" = "latest"
+"pypi:llm-term" = { version = "latest", extras = "all", uvx_args = "--python 3.12" }
+"pypi:lunchable" = { version = "latest", extras = "all" }
+"pypi:lunchmoney-app" = "latest"
+"pypi:pdm" = "latest"
+"pypi:pls" = "latest"
+"pypi:poetry" = "latest"
+"pypi:pre-commit" = { version = "latest", uvx_args = "--with pre-commit-uv" }
+"pypi:prek" = "latest"
+"pypi:pyrefly" = "latest"
+"pypi:pyright" = "latest"
+"pypi:rich-cli" = "latest"
+"pypi:ruff" = "latest"
+"pypi:specify-cli" = "latest"
+"pypi:thefuck" = { version = "latest", uvx_args = "--python 3.11" }
+"pypi:toolong" = "latest"

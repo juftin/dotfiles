@@ -141,9 +141,8 @@ source = "juftin/spec-kit"
 ```
 
 Running `make agents-install` picks up all current skills there, including future
-additions. This installs the skills; the `specify` CLI is provisioned separately from
-`juftin/spec-kit` by `tools/uv/UvToolFile`. Install just that tool with
-`uv tool install specify-cli --from git+https://github.com/juftin/spec-kit.git`.
+additions. This installs the skills; the `specify` CLI (`specify-cli`) is provisioned
+from PyPI by `mise` (`tools/mise/config.python.toml` via `dotfiles deps`).
 
 Project trust and command approval rules remain machine-local.
 

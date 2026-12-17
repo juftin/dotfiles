@@ -3,19 +3,24 @@
 # shell-startup
 [[ ! -f "${HOME}/.shell_startup" ]] || source "${HOME}/.shell_startup"
 
+# mise
+if command -v mise &> /dev/null; then
+  eval "$(mise activate zsh)"
+fi
+
 ##########################################################
 ################# STARSHIP + OH-MY-ZSH ###################
 ##########################################################
 
 # oh-my-zsh
 ZSH="${HOME}/.oh-my-zsh"
+ZSH_CUSTOM="${HOME}/.oh-my-zsh-custom"
 
 plugins=(
     starship
     aws
     git
     docker
-    asdf
     web-search
     zoxide
     fzf
@@ -78,10 +83,6 @@ function sync() {
 if command -v thefuck &>/dev/null; then
     eval "$(thefuck --alias)"
     eval "$(thefuck --alias dang)"
-fi
-# mise
-if command -v mise &> /dev/null; then
-  eval "$(mise activate zsh)"
 fi
 # orbstack
 if [[ -f "${HOME}/.orbstack/shell/init.zsh" && -z "${_ORBSTACK_INIT}" ]]; then

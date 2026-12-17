@@ -110,46 +110,13 @@ DEPENDENCIES=(
 	curl
 	zsh
 	tar
-	gh
 	make
 )
-
-if [[ $(uname) == "Darwin" ]]; then
-	DEPENDENCIES+=(
-		starship
-		zoxide
-		fzf
-	)
-fi
 
 function install_dependencies() {
 	local package
 	local packages_to_install=()
-
-	###########################
-	# Determine Package Manager
-	###########################
-	if command -v brew &>/dev/null; then
-		PACKAGE_MANAGER="brew"
-	elif command -v apt &>/dev/null; then
-		PACKAGE_MANAGER="apt"
-	elif command -v dnf &>/dev/null; then
-		PACKAGE_MANAGER="dnf"
-	elif command -v yum &>/dev/null; then
-		PACKAGE_MANAGER="yum"
-	elif command -v pacman &>/dev/null; then
-		PACKAGE_MANAGER="pacman"
-		local DEPENDENCIES=(
-			git
-			curl
-			zsh
-			tar
-			make
-		)
-	else
-		log_event "error" "No package manager detected"
-		exit 1
-	fi
+	local need_libatomic=false
 
 	###########################
 	# Build packages to install
@@ -159,8 +126,30 @@ function install_dependencies() {
 			packages_to_install+=("${package}")
 		fi
 	done
-	if [ ${#packages_to_install[@]} -eq 0 ]; then
+	if [[ $(uname) == "Linux" ]] && ! ldconfig -p 2>/dev/null | grep -q libatomic.so.1; then
+		need_libatomic=true
+	fi
+	if [ ${#packages_to_install[@]} -eq 0 ] && [ "${need_libatomic}" == "false" ]; then
 		return 0
+	fi
+
+	###########################
+	# Determine Package Manager
+	###########################
+	if command -v apt &>/dev/null; then
+		PACKAGE_MANAGER="apt"
+		[ "${need_libatomic}" == "true" ] && packages_to_install+=("libatomic1")
+	elif command -v dnf &>/dev/null; then
+		PACKAGE_MANAGER="dnf"
+		[ "${need_libatomic}" == "true" ] && packages_to_install+=("libatomic")
+	elif command -v yum &>/dev/null; then
+		PACKAGE_MANAGER="yum"
+		[ "${need_libatomic}" == "true" ] && packages_to_install+=("libatomic")
+	elif command -v pacman &>/dev/null; then
+		PACKAGE_MANAGER="pacman"
+	else
+		log_event "error" "No package manager detected"
+		exit 1
 	fi
 
 	###########################
@@ -179,16 +168,10 @@ function install_dependencies() {
 	# Install the Dependencies
 	###########################
 	log_event "info" "Installing ${PURPLE}${packages_to_install[*]}${NO_COLOR} with ${BLUE}${PACKAGE_MANAGER}${NO_COLOR} 📦"
-	if [ "${PACKAGE_MANAGER}" == "brew" ]; then
-		brew install "${packages_to_install[@]}" &>/dev/null &
-		spinner || log_event "error" "Failed to install ${PURPLE}${packages_to_install[@]}${NO_COLOR} with ${BLUE}${PACKAGE_MANAGER}${NO_COLOR}"
-	elif [ "${PACKAGE_MANAGER}" == "apt" ]; then
+	if [ "${PACKAGE_MANAGER}" == "apt" ]; then
 		apt install -y "${packages_to_install[@]}" &>/dev/null &
 		spinner || log_event "error" "Failed to install ${PURPLE}${packages_to_install[@]}${NO_COLOR} with ${BLUE}${PACKAGE_MANAGER}${NO_COLOR}"
 	elif [ "${PACKAGE_MANAGER}" == "dnf" ]; then
-		dnf install -y "dnf-command(config-manager)" &>/dev/null &&
-			dnf config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo &>/dev/null &
-		spinner
 		dnf install -y "${packages_to_install[@]}" &>/dev/null &
 		spinner || log_event "error" "Failed to install ${PURPLE}${packages_to_install[@]}${NO_COLOR} with ${BLUE}${PACKAGE_MANAGER}${NO_COLOR}"
 	elif [ "${PACKAGE_MANAGER}" == "yum" ]; then
@@ -202,45 +185,45 @@ function install_dependencies() {
 }
 
 ###########################
-# Install a Binary from URL
+# Install mise & Tools
 ###########################
-function install_binary() {
-	local binary_name=${1}
-	local binary_url=${2}
-	local shell=${3:-"sh"}
-	local args=("${@:4}")
-	# exit early if the binary is already installed
-	if command -v "${binary_name}" &>/dev/null; then
+function install_mise() {
+	export PATH="${HOME}/.local/bin:${HOME}/.local/share/mise/shims:${PATH}"
+	if command -v mise &>/dev/null; then
 		return 0
 	fi
-	log_event "info" "Installing ${PURPLE}${binary_name}${NO_COLOR} with ${BLUE}curl${NO_COLOR} 📦"
-	curl -sSfL "${binary_url}" | ${shell} -s -- ${args[@]} &>/dev/null &
-	spinner || log_event "error" "Failed to install ${PURPLE}${binary_name}${NO_COLOR} with ${BLUE}curl${NO_COLOR}"
+	log_event "info" "Installing ${PURPLE}mise${NO_COLOR} with ${BLUE}curl${NO_COLOR} 📦"
+	curl -fsSL https://mise.run | sh &>/dev/null &
+	spinner || log_event "error" "Failed to install ${PURPLE}mise${NO_COLOR} with ${BLUE}curl${NO_COLOR}"
 }
 
-###########################
-# Install fzf binary
-###########################
-function install_fzf() {
-	local temp_dir=$(mktemp -d)
-	pushd "${temp_dir}" &>/dev/null
-	install_binary fzf https://raw.githubusercontent.com/junegunn/fzf/refs/heads/master/install bash --bin
-	mkdir -p "${HOME}/.local/bin"
-	mv "${temp_dir}/bin/fzf" "${HOME}/.local/bin/fzf"
-	popd &>/dev/null
-	rm -rf "${temp_dir}"
-}
-
-###########################
-# Install Binary Deps
-###########################
-function install_binaries() {
-	if [[ $(uname) == "Linux" ]]; then
-		install_binary starship https://starship.rs/install.sh sh --yes
-		install_binary zoxide https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh
-		install_fzf
+function run_with_spinner() {
+	local success_msg=${1}
+	local error_msg=${2}
+	shift 2
+	local log_file
+	log_file=$(mktemp)
+	"$@" &>"${log_file}" &
+	local pid=$!
+	spinner
+	if wait "${pid}"; then
+		log_event "info" "${success_msg}"
+	else
+		log_event "error" "${error_msg}"
+		cat "${log_file}"
+		rm -f "${log_file}"
+		return 1
 	fi
-	install_binary uv https://astral.sh/uv/install.sh sh --no-modify-path
+	rm -f "${log_file}"
+}
+
+function install_mise_tools() {
+	log_event "info" "Installing tools with ${PURPLE}mise${NO_COLOR} 🛠️"
+	mise trust "${HOME}/.config/mise" &>/dev/null || true
+	run_with_spinner \
+		"Tools installed with ${PURPLE}mise${NO_COLOR} ✅" \
+		"Failed to install tools with ${PURPLE}mise${NO_COLOR} 🚫" \
+		mise install --yes
 }
 
 ##########################################################
@@ -339,55 +322,11 @@ function symlink_item() {
 ###################### symlinks ##########################
 ##########################################################
 
-function symlink_shell() {
-	symlink_item "${DOTFILES_DIR}/shell/.shell_startup" "${HOME}/.shell_startup"
-	symlink_item "${DOTFILES_DIR}/shell/.shell_vars" "${HOME}/.shell_vars"
-	symlink_item "${DOTFILES_DIR}/shell/.shell_aliases" "${HOME}/.shell_aliases"
-	symlink_item "${DOTFILES_DIR}/shell/.shell_functions" "${HOME}/.shell_functions"
-	symlink_item "${DOTFILES_DIR}/tools/starship/starship.toml" "${HOME}/.config/starship.toml"
-}
-
-function symlink_zsh() {
-	# OhMyZsh
-	symlink_item "${DOTFILES_DIR}/bootstrap/oh-my-zsh" "${HOME}/.oh-my-zsh"
-	# OhMyZsh Custom Plugins
-	symlink_item "${DOTFILES_DIR}/bootstrap/fast-syntax-highlighting" "${HOME}/.oh-my-zsh/custom/plugins/fast-syntax-highlighting"
-	symlink_item "${DOTFILES_DIR}/bootstrap/zsh-autosuggestions" "${HOME}/.oh-my-zsh/custom/plugins/zsh-autosuggestions"
-	symlink_item "${DOTFILES_DIR}/bootstrap/zsh-completions" "${HOME}/.oh-my-zsh/custom/plugins/zsh-completions"
-	# Shell Files
-	symlink_item "${DOTFILES_DIR}/shell/.zshrc" "${HOME}/.zshrc"
-	symlink_item "${DOTFILES_DIR}/shell/.zprofile" "${HOME}/.zprofile"
-}
-
-function symlink_bash() {
-	symlink_item "${DOTFILES_DIR}/bootstrap/oh-my-bash" "${HOME}/.oh-my-bash"
-	symlink_item "${DOTFILES_DIR}/shell/.bash_profile" "${HOME}/.bash_profile"
-	symlink_item "${DOTFILES_DIR}/shell/.bashrc" "${HOME}/.bashrc"
-	symlink_item "${DOTFILES_DIR}/shell/.profile" "${HOME}/.profile"
-}
-
-function symlink_git() {
-	symlink_item "${DOTFILES_DIR}/git/.gitconfig" "${HOME}/.gitconfig"
-	symlink_item "${DOTFILES_DIR}/git/.gitignore" "${HOME}/.gitignore"
-}
-
-function symlink_tools() {
-	mkdir -p ${HOME}/.config
-	symlink_item "${DOTFILES_DIR}/tools/direnv" "${HOME}/.config/direnv"
-	symlink_item "${DOTFILES_DIR}/tools/awsume" "${HOME}/.awsume"
-	symlink_item "${DOTFILES_DIR}/tools/nvim" "${XDG_CONFIG_HOME:-${HOME}/.config}/nvim"
-	symlink_item "${DOTFILES_DIR}/tools/cargo/env" "${HOME}/.cargo/env"
-	if [[ $(uname) == "Linux" ]]; then
-		symlink_item "${DOTFILES_DIR}/tools/hatch/config.toml" "${XDG_CONFIG_HOME:-${HOME}/.config}/hatch/config.toml"
-		symlink_item "${DOTFILES_DIR}/tools/poetry/config.toml" "${XDG_CONFIG_HOME:-${HOME}/.config}/pypoetry/config.toml"
-		symlink_item "${DOTFILES_DIR}/tools/vscode/settings.json" "${HOME}/.config/Code/User/settings.json"
-	elif [[ $(uname) == "Darwin" ]]; then
-		symlink_item "${DOTFILES_DIR}/tools/hatch/config.toml" "${HOME}/Library/Application Support/hatch/config.toml"
-		symlink_item "${DOTFILES_DIR}/tools/poetry/config.toml" "${HOME}/Library/Application Support/pypoetry/config.toml"
-		symlink_item "${DOTFILES_DIR}/tools/vscode/settings.json" "${HOME}/Library/Application Support/Code/User/settings.json"
-		symlink_item "${DOTFILES_DIR}/tools/hammerspoon" "${HOME}/.hammerspoon"
-		symlink_item "${DOTFILES_DIR}/tools/ghostty/config" "${HOME}/Library/Application Support/com.mitchellh.ghostty/config"
-	fi
+function symlink_mise() {
+	mkdir -p "${HOME}/.config/mise"
+	for mise_cfg in "${DOTFILES_DIR}"/tools/mise/config*.toml; do
+		symlink_item "${mise_cfg}" "${HOME}/.config/mise/$(basename "${mise_cfg}")"
+	done
 }
 
 function symlink_ai_files() {
@@ -411,12 +350,19 @@ function symlink_ai_files() {
 }
 
 function symlink_dotfiles() {
-	symlink_shell
-	symlink_zsh
-	symlink_bash
-	symlink_git
-	symlink_tools
-	symlink_ai_files
+	symlink_mise
+	mkdir -p "${DOTFILES_DIR}/ai/agents/private" "${HOME}/.agents/skills"
+	mise trust "${HOME}/.config/mise" &>/dev/null || true
+
+	local pkgs_env="pkgs-linux"
+	if [[ $(uname) == "Darwin" ]]; then
+		pkgs_env="pkgs-macos"
+	fi
+	log_event "info" "Deploying dotfiles with ${PURPLE}mise${NO_COLOR} 🔗"
+	run_with_spinner \
+		"Dotfiles deployed with ${PURPLE}mise${NO_COLOR} ✅" \
+		"Failed to deploy dotfiles with ${PURPLE}mise${NO_COLOR} 🚫" \
+		mise -E "${pkgs_env}" dot apply --force --yes
 }
 
 function install_ai_agents() {
@@ -424,9 +370,16 @@ function install_ai_agents() {
 		log_event "error" "npm is required to install agent files (Node.js 20+)"
 		return 1
 	fi
-	log_event "info" "Installing agent files with dotagents 🤖"
-	npm ci --prefix "${DOTFILES_DIR}/ai/tooling" --ignore-scripts --no-audit --no-fund
-	node "${DOTFILES_DIR}/ai/tooling/install.mjs"
+	log_event "info" "Installing agent files with ${PURPLE}dotagents${NO_COLOR} 🤖"
+	local tooling_dir="${DOTFILES_DIR}/ai/tooling"
+	local npm_cmd=""
+	if ! cmp -s "${tooling_dir}/package-lock.json" "${tooling_dir}/node_modules/.package-lock.json"; then
+		npm_cmd="npm ci --prefix \"${tooling_dir}\" --ignore-scripts --no-audit --no-fund --silent && "
+	fi
+	run_with_spinner \
+		"Agent files installed with ${PURPLE}dotagents${NO_COLOR} ✅" \
+		"Failed to install agent files with ${PURPLE}dotagents${NO_COLOR} 🚫" \
+		bash -c "${npm_cmd}node \"${tooling_dir}/install.mjs\""
 }
 
 ##########################################################
@@ -441,10 +394,11 @@ fi
 
 dotfiles_ascii
 install_dependencies
-install_binaries
+install_mise
 install_dotfiles
 init_submodules
 symlink_dotfiles
+install_mise_tools
 if [ "${DOTFILES_SKIP_AGENTS:-0}" != "1" ]; then
 	install_ai_agents
 fi
