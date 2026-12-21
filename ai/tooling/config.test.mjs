@@ -1,12 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {
-    antigravityServers,
-    codexMcpAuth,
-    globalMcp,
-    mergeMcp,
-    mergeSettings,
-} from "./config.mjs";
+import { applyCustomMcp, customMcp, mergeSettings } from "./config.mjs";
 
 test("portable settings preserve project trust, plugins, and other local preferences", () => {
     const current = {
@@ -25,130 +19,71 @@ test("portable settings preserve project trust, plugins, and other local prefere
     assert.equal(current.features.apps, true);
 });
 
-test("Antigravity receives HTTP headers and stdio environment values at runtime", () => {
-    const result = antigravityServers(
-        [
-            {
-                name: "remote",
-                url: "https://example.test/mcp",
-                headers: { Authorization: "Bearer ${SYNTHETIC_TOKEN}" },
-            },
-            {
-                name: "local",
-                command: "example",
-                args: ["--token", "${SYNTHETIC_TOKEN}"],
-                env: ["SYNTHETIC_TOKEN"],
-            },
-        ],
-        { SYNTHETIC_TOKEN: "synthetic-test-value" },
-    );
-    assert.deepEqual(result.remote, {
-        serverUrl: "https://example.test/mcp",
-        headers: { Authorization: "Bearer synthetic-test-value" },
-    });
-    assert.deepEqual(result.local, {
-        command: "example",
-        args: ["--token", "synthetic-test-value"],
-        env: { SYNTHETIC_TOKEN: "synthetic-test-value" },
-    });
-});
-
-test("Codex bearer tokens use environment names instead of literal placeholders", () => {
-    const current = {
-        model: "example-model",
-        mcp_servers: {
-            github: {
-                url: "https://example.test/mcp",
-                http_headers: {
-                    Authorization: "Bearer ${SYNTHETIC_TOKEN}",
-                    "X-Example": "keep",
-                },
-            },
-            other: { url: "https://other.test/mcp" },
-        },
-    };
-    const servers = [
+const manifest = {
+    version: 1,
+    agents: ["claude", "codex"],
+    mcp: [
+        { name: "portable", url: "https://synthetic.test/portable" },
         {
-            name: "github",
-            headers: { Authorization: "Bearer ${SYNTHETIC_TOKEN}" },
-        },
-    ];
-    const result = codexMcpAuth(current, servers);
-    assert.deepEqual(result.mcp_servers.github, {
-        url: "https://example.test/mcp",
-        bearer_token_env_var: "SYNTHETIC_TOKEN",
-        http_headers: { "X-Example": "keep" },
-    });
-    assert.deepEqual(result.mcp_servers.other, current.mcp_servers.other);
-    assert.equal(result.model, current.model);
-    assert.ok(current.mcp_servers.github.http_headers.Authorization);
-    assert.deepEqual(codexMcpAuth(result, servers), result);
-
-    const withoutOtherHeaders = codexMcpAuth(
-        {
-            mcp_servers: {
-                github: {
-                    http_headers: {
-                        Authorization: "Bearer ${SYNTHETIC_TOKEN}",
-                    },
-                },
+            name: "oauth",
+            url: "https://synthetic.test/oauth",
+            targets: ["claude"],
+            oauth: {
+                claude: { clientId: "claude-client", callbackPort: 3000 },
+                codex: { client_id: "codex-client" },
             },
         },
-        servers,
-    );
-    assert.equal(withoutOtherHeaders.mcp_servers.github.http_headers, undefined);
-    assert.deepEqual(codexMcpAuth(current, []), current);
+    ],
+};
+
+test("custom servers use each client's native authentication settings", () => {
+    assert.deepEqual(customMcp(manifest, "claude"), {
+        oauth: {
+            type: "http",
+            url: "https://synthetic.test/oauth",
+            oauth: { clientId: "claude-client", callbackPort: 3000 },
+        },
+    });
+    assert.deepEqual(customMcp(manifest, "codex"), {});
 });
 
-test("missing credentials produce an actionable error without exposing values", () => {
-    assert.throws(
-        () =>
-            antigravityServers(
-                [{ name: "remote", url: "https://example.test/${MISSING_TOKEN}" }],
-                {},
-            ),
-        /Set MISSING_TOKEN before installing/,
-    );
-});
-
-test("per-client globals are serialized independently with Codex runtime bearer authentication", () => {
-    const manifest = {
-        agents: ["claude", "codex"],
+test("OAuth placeholders expand from the environment at install time", () => {
+    const placeholders = {
+        ...manifest,
         mcp: [
             {
-                name: "service",
-                url: "https://synthetic.test/mcp",
-                owner: { claude: "service", codex: "global" },
-                headers: { Authorization: "Bearer ${SYNTHETIC_TOKEN}" },
+                name: "oauth",
+                url: "https://synthetic.test/oauth",
+                oauth: {
+                    claude: { clientId: "${SYNTHETIC_CLIENT}", callbackPort: 3000 },
+                },
             },
         ],
     };
-    assert.deepEqual(globalMcp(manifest, "claude"), {});
-    assert.deepEqual(globalMcp(manifest, "codex"), {
-        service: {
-            url: "https://synthetic.test/mcp",
-            bearer_token_env_var: "SYNTHETIC_TOKEN",
-        },
-    });
-    manifest.mcp[0].owner = { claude: "global", codex: "service" };
-    assert.deepEqual(globalMcp(manifest, "codex"), {});
-    assert.equal(
-        globalMcp(manifest, "claude").service.url,
-        "https://synthetic.test/mcp",
+    assert.deepEqual(
+        customMcp(placeholders, "claude", { SYNTHETIC_CLIENT: "synthetic-id" }).oauth
+            .oauth,
+        { clientId: "synthetic-id", callbackPort: 3000 },
+    );
+    assert.throws(
+        () => customMcp(placeholders, "claude", {}),
+        (error) =>
+            /Set SYNTHETIC_CLIENT before installing/.test(error.message) &&
+            !error.message.includes("synthetic-id"),
     );
 });
 
-test("MCP updates remove stale managed servers and preserve unrelated configuration", () => {
+test("custom MCP updates preserve other servers and drop untargeted custom ones", () => {
     const current = {
-        custom: true,
-        mcpServers: { personal: { command: "personal" }, stale: { command: "old" } },
+        model: "local",
+        mcp_servers: {
+            unrelated: { url: "https://synthetic.test/unrelated" },
+            portable: { url: "https://synthetic.test/portable" },
+            oauth: { url: "https://synthetic.test/oauth" },
+        },
     };
-    const servers = { managed: { serverUrl: "https://example.test/mcp" } };
-    const result = mergeMcp(current, ["stale"], servers);
-    assert.deepEqual(result, {
-        custom: true,
-        mcpServers: { personal: current.mcpServers.personal, ...servers },
-    });
-    assert.deepEqual(mergeMcp(result, ["managed"], servers), result);
-    assert.ok(current.mcpServers.stale);
+    const result = applyCustomMcp(current, manifest, "codex");
+    assert.equal(result.model, "local");
+    assert.deepEqual(Object.keys(result.mcp_servers).sort(), ["portable", "unrelated"]);
+    assert.ok(current.mcp_servers.oauth);
 });

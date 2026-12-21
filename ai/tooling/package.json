@@ -9,7 +9,7 @@
         "node": ">=20"
     },
     "dependencies": {
-        "@sentry/dotagents": "3.4.0",
+        "@sentry/dotagents": "3.5.0",
         "smol-toml": "1.9.1"
     }
 }

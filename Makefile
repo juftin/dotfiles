@@ -29,7 +29,7 @@ agents-check: ## Check the global dotagents installation.
 	node "$(MAKE_DIR)/ai/tooling/check.mjs"
 
 .PHONY: agents-test
-agents-test: ## Test agent configuration merging and Antigravity generation.
+agents-test: ## Test the agent installer and checks.
 	npm --prefix "$(MAKE_DIR)/ai/tooling" test
 
 ##@ macOS 🍏
