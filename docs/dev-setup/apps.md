@@ -13,7 +13,7 @@ maintained but its key bindings have been ported over to an automation tool
 called [HammerSpoon].
 
 ```shell
-brew install hammerspoon
+mise bootstrap packages apply brew-cask:hammerspoon
 ```
 
 -   Download, unzip, and open the ShitIt Key Bindings for Hammerspoon
@@ -64,7 +64,7 @@ The application offers a Quick Look Extension for macOS 10.15 Catalina
 and later for previewing source files.
 
 ```shell
-brew install --cask --no-quarantine syntax-highlight
+mise bootstrap packages apply brew-cask:syntax-highlight
 ```
 
 > NOTE:
@@ -81,7 +81,7 @@ brew install --cask --no-quarantine syntax-highlight
 Install [thefuck]
 
 ```shell
-brew install thefuck
+mise install pypi:thefuck
 ```
 
 The Fuck is an app that corrects errors in previous console commands.
@@ -100,7 +100,7 @@ eval "$(thefuck --alias dang)"
 Install [kiro-cli] (by AWS)
 
 ```shell
-brew install --cask kiro-cli
+mise bootstrap packages apply brew-cask:kiro-cli
 ```
 
 [kiro-cli] (formerly known as `amazon-q`, formerly known as `fig`) adds IDE-style autocomplete
@@ -144,7 +144,7 @@ and colorized output.
 Install [trash-cli]
 
 ```shell
-brew install node
+mise install node
 ```
 
 ```shell
@@ -170,7 +170,7 @@ $ trash --help
 Install [tmate]
 
 ```shell
-brew install tmate
+mise bootstrap packages apply brew:tmate
 ```
 
 Tmate is a fork of tmux. It provides an instant pairing solution - you can generate a secure, one-time
@@ -178,7 +178,7 @@ link to allow developers to SSH into your current terminal session.
 
 ![tmate.png]
 
-## More Brew Apps
+## More Apps
 
 -   [jq]
     -   Powerful JSON Parsing
@@ -192,14 +192,11 @@ link to allow developers to SSH into your current terminal session.
     -   VLC is a free and open source, cross-platform multimedia player
 
 ```shell
-brew install jq
-brew install glances
+mise install jq pypi:glances
 ```
 
 ```shell
-brew install --cask caffeine
-brew install --cask vlc
-brew install --cask htop
+mise bootstrap packages apply brew-cask:caffeine brew-cask:vlc brew:htop
 ```
 
 [ShiftIt]: https://github.com/peterklijn/hammerspoon-shiftit

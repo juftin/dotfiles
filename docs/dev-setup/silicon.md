@@ -20,23 +20,6 @@ ARM-based processors.
 softwareupdate --install-rosetta --agree-to-license
 ```
 
-In addition to configuring Homebrew for Silicon, add a second Homebrew installation for
-the `x86_64` architecture.
-
-```shell
-arch -x86_64 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-
-By default, simply use the brew command when installing any brew packages,
-but add an alias to your startup files for the `x86` version of
-Homebrew, such as the following. This will allow you to easily install dependencies
-that are only supported on the `x86_64` architecture. You can add the following
-line to your `~/.zshrc` or similar file to give x86 HomeBrew the alias of `xbrew`:
-
-```shell
-alias xbrew="arch -x86_64 /usr/local/bin/brew"
-```
-
 ## Python
 
 One of the largest incompatibilities for Python and Apple Silicon machines is the
