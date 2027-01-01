@@ -10,7 +10,6 @@ idiomatic_version_file_enable_tools = ["python", "node", "go"]
 ##########################################
 
 [tools]
-codex = "latest"
 fzf = "latest"
 gh = "latest"
 node = "lts"
@@ -50,7 +49,6 @@ zoxide = "latest"
 "~/.gitignore" = "~/.dotfiles/git/.gitignore"
 
 # Tools
-"~/.config/direnv" = "~/.dotfiles/tools/direnv"
 "~/.awsume" = "~/.dotfiles/tools/awsume"
 "~/.config/nvim" = "~/.dotfiles/tools/nvim"
 "~/.cargo/env" = "~/.dotfiles/tools/cargo/env"

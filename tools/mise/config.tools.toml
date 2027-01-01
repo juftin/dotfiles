@@ -11,6 +11,7 @@
 bun = "latest"
 go = "latest"
 java = ["latest", "21"]
+node = "lts"
 python = ["3.11", "3.12", "3.13", "3.14", "3.15"]
 rust = "latest"
 zig = "0.15"
@@ -20,9 +21,10 @@ zig = "0.15"
 ##########################################
 
 1password-cli = "latest"
+agy = "latest"
 awscli = "latest"
 bat = "latest"
-checkov = "latest"
+checkov = { version = "latest", uvx_args = "--python 3.14" }
 claude-code = "latest"
 codex = "latest"
 copilot = "latest"
@@ -50,5 +52,10 @@ terragrunt = "latest"
 tmux = "latest"
 wrangler = "latest"
 yq = "latest"
+"github:gastownhall/beads" = "latest"
+"github:ankitpokhrel/jira-cli" = "latest"
+"npm:@microsoft/inshellisense" = "latest"
 "github:github/github-mcp-server" = "latest"
 "github:lindell/multi-gitter" = "latest"
+"github:juftin/multi-gitter-agent" = "latest"
+"aqua:auth0/auth0-cli" = "latest"
