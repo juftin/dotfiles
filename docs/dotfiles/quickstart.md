@@ -19,7 +19,7 @@
 > check out the [manual installation](installation.md#manual-installation)
 > instructions.
 
-## Install any missing [dependencies](dependencies.md)
+## Install full workstation [dependencies](dependencies.md)
 
 ```shell
 dotfiles deps
@@ -27,18 +27,20 @@ dotfiles deps
 
 !!! note
 
-    This could also be done with `brew bundle` / `aptfile`
+    This runs `mise install` and `mise bootstrap packages apply` with the OS profile:
 
-    === "mac"
+    === "macOS"
 
         ```shell
-        brew bundle --file ~/.dotfiles/macos/Brewfile
+        MISE_ENV=tools,python,pkgs-macos mise install
+        MISE_ENV=tools,python,pkgs-macos mise bootstrap packages apply
         ```
 
-    === "linux"
+    === "Linux"
 
         ```shell
-        bash ~/.dotfiles/bin/aptfile ~/.dotfiles/linux/Aptfile
+        MISE_ENV=tools,python,pkgs-linux mise install
+        MISE_ENV=tools,python,pkgs-linux mise bootstrap packages apply
         ```
 
 ## Set `zsh` as the default shell
@@ -58,9 +60,8 @@ gh auth login
 
 ## Install Python Versions (Optional)
 
-The following command will install the latest versions
-of Python `3.12`, `3.11`, `3.10`, `3.9`, and `3.8`.
-`3.11` is the current default.
+The following command will install Python `3.11`, `3.12`, `3.13`, `3.14`, and
+`3.15` via `mise`:
 
 ```shell
 dotfiles python-install-all
@@ -70,6 +71,5 @@ dotfiles python-install-all
 > This is the same as running:
 >
 > ```shell
-> uv python install 3.13 3.12 3.11 3.10 3.9
-> uv python install 3.12 --default --preview-features python-install-default
+> MISE_ENV=tools mise install python --yes
 > ```

@@ -80,12 +80,11 @@ the steps below:
     ln -s ~/.dotfiles/git/.gitconfig ~/.gitconfig
     ln -s ~/.dotfiles/git/.gitignore ~/.gitignore
     # BIN
-    ls -s ~/.dotfiles/bin/aptfile /usr/local/bin/aptfile
-    ls -s ~/.dotfiles/bin/has /usr/local/bin/has
-    ls -s ~/.dotfiles/bin/now /usr/local/bin/now
-    ls -s ~/.dotfiles/bin/pacapt /usr/local/bin/pacapt
+    ln -s ~/.dotfiles/bin/has /usr/local/bin/has
+    ln -s ~/.dotfiles/bin/now /usr/local/bin/now
     # TOOLS
-    ln -s ~/.dotfiles/tools/direnv ~/.config/direnv
+    mkdir -p ~/.config/mise
+    ln -s ~/.dotfiles/tools/mise/config*.toml ~/.config/mise/
     ln -s ~/.dotfiles/tools/awsume ~/.awsume
     ln -s ~/.dotfiles/tools/nvim ~/.config/nvim
     ln -s ~/.dotfiles/tools/cargo/env ~/.cargo/env

@@ -14,7 +14,8 @@ test("container bootstrap skips agent dependencies while explicit agent installa
     const stubs = [
         "dotfiles_ascii",
         "install_dependencies",
-        "install_binaries",
+        "install_mise",
+        "install_mise_tools",
         "install_dotfiles",
         "init_submodules",
         "symlink_dotfiles",
