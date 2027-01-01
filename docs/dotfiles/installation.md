@@ -85,7 +85,6 @@ the steps below:
     # TOOLS
     mkdir -p ~/.config/mise
     ln -s ~/.dotfiles/tools/mise/config*.toml ~/.config/mise/
-    ln -s ~/.dotfiles/tools/direnv ~/.config/direnv
     ln -s ~/.dotfiles/tools/awsume ~/.awsume
     ln -s ~/.dotfiles/tools/nvim ~/.config/nvim
     ln -s ~/.dotfiles/tools/cargo/env ~/.cargo/env

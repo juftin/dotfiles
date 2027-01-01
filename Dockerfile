@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
 RUN apt update \
-    && apt install -y sudo git curl zsh tar gh make
+    && apt install -y sudo git curl zsh tar make
 
 ENV HOME=/root
 ENV DOTFILES_DIR=${HOME}/.dotfiles

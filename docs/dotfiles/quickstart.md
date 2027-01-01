@@ -60,9 +60,8 @@ gh auth login
 
 ## Install Python Versions (Optional)
 
-The following command will install the latest versions
-of Python `3.12`, `3.11`, `3.10`, `3.9`, and `3.8`.
-`3.11` is the current default.
+The following command will install Python `3.11`, `3.12`, `3.13`, `3.14`, and
+`3.15` via `mise`:
 
 ```shell
 dotfiles python-install-all
@@ -72,6 +71,5 @@ dotfiles python-install-all
 > This is the same as running:
 >
 > ```shell
-> uv python install 3.13 3.12 3.11 3.10 3.9
-> uv python install 3.12 --default --preview-features python-install-default
+> MISE_ENV=tools mise install python --yes
 > ```

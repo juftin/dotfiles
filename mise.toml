@@ -5,6 +5,7 @@
 
 [dotfiles]
 "~/.config/mise/config.toml" = "tools/mise/config.toml"
+"~/.config/mise/config.agents.toml" = "tools/mise/config.agents.toml"
 "~/.config/mise/config.tools.toml" = "tools/mise/config.tools.toml"
 "~/.config/mise/config.python.toml" = "tools/mise/config.python.toml"
 "~/.config/mise/config.pkgs-macos.toml" = "tools/mise/config.pkgs-macos.toml"

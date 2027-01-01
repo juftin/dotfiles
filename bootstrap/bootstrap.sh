@@ -193,8 +193,10 @@ function install_mise() {
 		return 0
 	fi
 	log_event "info" "Installing ${PURPLE}mise${NO_COLOR} with ${BLUE}curl${NO_COLOR} 📦"
-	curl -fsSL https://mise.run | sh &>/dev/null &
-	spinner || log_event "error" "Failed to install ${PURPLE}mise${NO_COLOR} with ${BLUE}curl${NO_COLOR}"
+	run_with_spinner \
+		"${PURPLE}mise${NO_COLOR} installed ✅" \
+		"Failed to install ${PURPLE}mise${NO_COLOR} with ${BLUE}curl${NO_COLOR} 🚫" \
+		bash -c "curl -fsSL https://mise.run | sh"
 }
 
 function run_with_spinner() {
